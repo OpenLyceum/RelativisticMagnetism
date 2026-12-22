@@ -8,7 +8,7 @@
 import { COPPER, PHYSICS, REAL_WIRE } from "../../RelativisticMagnetismConstants.js";
 
 /** Conduction electrons per cubic metre, one per atom. */
-export const ELECTRON_NUMBER_DENSITY = (COPPER.DENSITY * PHYSICS.N_A) / COPPER.MOLAR_MASS;
+const ELECTRON_NUMBER_DENSITY = (COPPER.DENSITY * PHYSICS.N_A) / COPPER.MOLAR_MASS;
 
 /** Mobile charge per metre of wire, Λ = neA (C/m). */
 export const MOBILE_CHARGE_PER_METRE = ELECTRON_NUMBER_DENSITY * PHYSICS.E * COPPER.AREA;

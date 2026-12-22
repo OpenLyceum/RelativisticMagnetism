@@ -2,14 +2,13 @@
 
 import { describe, expect, it } from "vitest";
 import { PHYSICS } from "../src/RelativisticMagnetismConstants.js";
-import { ELECTRON_NUMBER_DENSITY, MOBILE_CHARGE_PER_METRE, ownSpacingExcess } from "../src/real-wire/model/copper.js";
+import { MOBILE_CHARGE_PER_METRE, ownSpacingExcess } from "../src/real-wire/model/copper.js";
 import { RealWireModel } from "../src/real-wire/model/RealWireModel.js";
 
 const ratio = (value: number, expected: number): void => expect(value / expected).toBeCloseTo(1, 1);
 
 describe("copper", () => {
   it("holds 1.36 × 10⁴ C of mobile charge per metre", () => {
-    expect(ELECTRON_NUMBER_DENSITY / 1e28).toBeCloseTo(8.49, 2);
     expect(MOBILE_CHARGE_PER_METRE / 1e4).toBeCloseTo(1.36, 2);
     ratio(ownSpacingExcess(1e-4), 5.6e-26);
   });
