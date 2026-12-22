@@ -22,23 +22,28 @@ import "./brand.js";
 import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
 import { StringManager } from "./i18n/StringManager.js";
-import { SimPreferencesModel } from "./preferences/SimPreferencesModel.js";
-import { SimPreferencesNode } from "./preferences/SimPreferencesNode.js";
-import SimColors from "./SimColors.js";
-import { SimScreen } from "./sim-screen/SimScreen.js";
+import { RelativisticMagnetismPreferencesModel } from "./preferences/RelativisticMagnetismPreferencesModel.js";
+import { RelativisticMagnetismPreferencesNode } from "./preferences/RelativisticMagnetismPreferencesNode.js";
+import RelativisticMagnetismColors from "./RelativisticMagnetismColors.js";
+import { RealWireScreen } from "./real-wire/RealWireScreen.js";
+import { TwoFramesScreen } from "./two-frames/TwoFramesScreen.js";
 
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences; initial values come from simQueryParameters.
-  const simPreferences = new SimPreferencesModel(Tandem.ROOT.createTandem("preferences"));
+  // Simulation-specific preferences; initial values come from relativisticMagnetismQueryParameters.
+  const simPreferences = new RelativisticMagnetismPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new SimScreen({
-      // The screen name Property updates automatically when the locale changes
-      name: stringManager.getScreenNames().simStringProperty,
-      tandem: Tandem.ROOT.createTandem("simScreen"),
-      backgroundColorProperty: SimColors.backgroundColorProperty,
+    new TwoFramesScreen({
+      name: stringManager.getScreenNames().twoFramesStringProperty,
+      tandem: Tandem.ROOT.createTandem("twoFramesScreen"),
+      backgroundColorProperty: RelativisticMagnetismColors.backgroundColorProperty,
+    }),
+    new RealWireScreen({
+      name: stringManager.getScreenNames().realWireStringProperty,
+      tandem: Tandem.ROOT.createTandem("realWireScreen"),
+      backgroundColorProperty: RelativisticMagnetismColors.backgroundColorProperty,
     }),
   ];
 
@@ -54,7 +59,7 @@ onReadyToLaunch(() => {
       simulationOptions: {
         customPreferences: [
           {
-            createContent: (tandem: Tandem) => new SimPreferencesNode(simPreferences, tandem),
+            createContent: (tandem: Tandem) => new RelativisticMagnetismPreferencesNode(simPreferences, tandem),
           },
         ],
       },

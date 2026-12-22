@@ -1,27 +1,158 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Magnétisme relativiste",
   "screens": {
-    "sim": "Simulation"
+    "twoFrames": "Deux référentiels",
+    "realWire": "Fil réel"
+  },
+  "common": {
+    "labFrame": "Référentiel du laboratoire",
+    "chargeFrame": "Référentiel de la charge<br>(au départ)",
+    "observerSpeedPattern": "Vitesse de l'observateur w = {{speed}}",
+    "testCharge": "Charge d'essai q",
+    "positron": "+e (positron)",
+    "electron": "−e (électron)",
+    "readoutsHeading": "Dans ce référentiel, au départ",
+    "netDensity": "Charge nette λ<sub>nette</sub>",
+    "electricField": "Champ électrique E",
+    "magneticField": "Champ magnétique B",
+    "electricForce": "Force électrique F<sub>E</sub>",
+    "magneticForce": "Force magnétique F<sub>B</sub>",
+    "totalForce": "Force totale F",
+    "distance": "Distance s"
+  },
+  "units": {
+    "speedOfLightPattern": "{{value}}c",
+    "metresPerSecondPattern": "{{value}} m/s",
+    "millimetresPerSecondPattern": "{{value}} mm/s",
+    "centimetresPattern": "{{value}} cm",
+    "millimetresPattern": "{{value}} mm",
+    "microcoulombsPerMetrePattern": "{{value}} µC/m",
+    "coulombsPerMetrePattern": "{{value}} C/m",
+    "chargesPerMetrePattern": "{{value}} e/m",
+    "kilovoltsPerMetrePattern": "{{value}} kV/m",
+    "voltsPerMetrePattern": "{{value}} V/m",
+    "milliteslaPattern": "{{value}} mT",
+    "teslaPattern": "{{value}} T",
+    "femtonewtonsPattern": "{{value}} fN",
+    "newtonsPattern": "{{value}} N",
+    "amperesPattern": "{{value}} A",
+    "nanosecondsPattern": "{{value}} ns"
+  },
+  "twoFrames": {
+    "rowSpeed": "Vitesse des rangées v",
+    "testSpeed": "Vitesse de la charge u",
+    "showOwnSpacing": "Afficher l'espacement propre",
+    "ownSpacingPattern": "Espacement dans le référentiel de chaque rangée : {{spacing}}",
+    "positiveDensity": "Rangée positive λ<sub>+</sub>",
+    "negativeDensity": "Rangée négative λ<sub>−</sub>",
+    "spacing": "Espacement (+), (−)",
+    "spacingValuePattern": "{{positive}}, {{negative}} cm",
+    "positiveRowSpeedPattern": "Rangée positive : {{speed}}",
+    "negativeRowSpeedPattern": "Rangée négative : {{speed}}",
+    "chargeSpeedPattern": "Charge d'essai : {{speed}}",
+    "rulerLabel": "x′ (cm)",
+    "forceScalePattern": "Échelle des forces : {{force}}",
+    "distanceAxis": "Distance (cm)",
+    "chargeClockAxis": "Temps propre de la charge τ (ns)",
+    "observerClockAxis": "Temps de l'observateur t′ (ns)",
+    "graphClockHeading": "Graphique en fonction du",
+    "chargeClock": "Temps propre de la charge τ",
+    "observerClock": "Temps de l'observateur t′",
+    "releaseHeading": "Relâcher la charge",
+    "predict": "Prédire…"
+  },
+  "prediction": {
+    "attractQuestion": "La charge est au repos dans ce référentiel, donc il n'y a pas de force magnétique. Qu'est-ce qui l'attire vers le fil ?",
+    "repelQuestion": "La charge est au repos dans ce référentiel, donc il n'y a pas de force magnétique. Qu'est-ce qui l'éloigne du fil ?",
+    "nothing": "Rien. La force disparaît.",
+    "netCharge": "Le fil a une charge nette dans ce référentiel.",
+    "magnetic": "Une force magnétique, car les charges du fil sont en mouvement.",
+    "nothingFeedback": "Pas tout à fait. La charge accélère quand même, et tous les observateurs doivent s'accorder là-dessus.",
+    "netChargeFeedback": "Exact. Les rangées se contractent différemment, ce qui laisse une charge nette et un champ électrique.",
+    "magneticFeedback": "Pas tout à fait. Il y a un champ magnétique, mais sa force sur une charge est proportionnelle à la vitesse de cette charge, nulle ici.",
+    "close": "Fermer",
+    "hiddenValue": "?"
+  },
+  "realWire": {
+    "driftSpeed": "Vitesse de dérive",
+    "testSpeed": "Vitesse de la charge u",
+    "driftLandmark": "dérive",
+    "soundLandmark": "son",
+    "beamLandmark": "faisceau",
+    "exaggeration": "Exagérer l'espacement",
+    "exaggerationPattern": "×{{factor}}",
+    "trueScaleNote": "Espacement à l'échelle",
+    "exaggeratedNotePattern": "Écart d'espacement exagéré ×{{factor}}",
+    "offScaleNotePattern": "Écart d'espacement exagéré ×{{factor}} : hors échelle",
+    "ionSpeedPattern": "Ions de cuivre : {{speed}}",
+    "electronSpeedPattern": "Électrons : {{speed}}",
+    "chargeSpeedPattern": "Charge d'essai : {{speed}}",
+    "current": "Courant I (labo)",
+    "netCharges": "λ<sub>nette</sub> en charges",
+    "weightRatio": "F ÷ poids de l'électron",
+    "fractionTerm": "Fraction déséquilibrée",
+    "mobileTerm": "Charge mobile Λ",
+    "netTerm": "Charge nette",
+    "equationHeading": "Une fraction infime d'une charge énorme",
+    "ownSpacingPattern": "Espacement des électrons dans leur propre référentiel : plus grand qu'au laboratoire d'une fraction {{fraction}}"
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "frameSlider": "Référentiel de l'observateur",
+      "frameSliderHelp": "Déplace l'observateur du référentiel du laboratoire à celui où la charge est au repos au départ.",
+      "testChargeHelp": "Choisissez une charge d'essai positive ou négative.",
+      "resetAllHelp": "Remet l'écran dans son état initial.",
+      "resetAllResponse": "Tout est réinitialisé. Référentiel du laboratoire.",
+      "towardWire": "vers le fil",
+      "awayFromWire": "en s'éloignant du fil",
+      "labPattern": "Référentiel du laboratoire. Le fil est neutre. La force est entièrement magnétique, {{total}} {{direction}}.",
+      "betweenPattern": "Observateur se déplaçant à {{speed}}. Charge nette {{netCharge}}. Force électrique {{electric}} et force magnétique {{magnetic}}, ensemble {{total}} {{direction}}.",
+      "chargePattern": "Référentiel de la charge. La charge est au repos. Charge nette {{netCharge}}. La force est entièrement électrique, {{total}} {{direction}}.",
+      "noForce": "Il n'y a pas de courant, donc pas de force, quel que soit le référentiel.",
+      "answerHidden": "Une prédiction attend votre réponse. La charge nette et la force électrique sont masquées jusqu'à votre choix."
+    },
+    "twoFrames": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "Un fil formé de deux rangées de charges, positive et négative, se déplaçant en sens opposés. Une charge d'essai se déplace à côté. Des flèches montrent les forces électrique et magnétique. Un graphique montre la distance entre la charge et le fil.",
+        "controlArea": "Les commandes règlent le référentiel de l'observateur, les vitesses, la distance et le signe de la charge. Des boutons relâchent la charge et demandent une prédiction.",
+        "interactionHint": "Déplacez le curseur du référentiel du laboratoire à celui de la charge et suivez les forces."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "Dans le laboratoire, les rangées se déplacent à {{rowSpeed}} et la charge d'essai à {{testSpeed}}, à {{distance}} du fil. {{frame}}",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "rowSpeedHelp": "Vitesse de chaque rangée au laboratoire. La rangée positive va vers la droite, la négative vers la gauche.",
+        "testSpeedHelp": "Vitesse de la charge d'essai au laboratoire, au départ.",
+        "distanceHelp": "Distance entre la charge d'essai et le fil au départ.",
+        "showOwnSpacingHelp": "Dessine sous le fil l'espacement de chaque rangée dans son propre référentiel.",
+        "restart": "Revenir au départ",
+        "restartHelp": "Replace la charge à son point de départ.",
+        "graphClockHelp": "Choisissez l'horloge utilisée sur l'axe horizontal du graphique.",
+        "predictHelp": "Passe au référentiel de la charge, masque la charge nette et la force électrique, et demande ce qui agit sur la charge.",
+        "predictionChoices": "Votre prédiction",
+        "closeHelp": "Ferme la question et réaffiche tout."
       },
       "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+        "ownSpacingShown": "Espacement propre affiché.",
+        "ownSpacingHidden": "Espacement propre masqué.",
+        "restarted": "Charge revenue au point de départ.",
+        "runFinishedPattern": "Fin du mouvement. La charge est à {{distance}} du fil après {{time}} de son temps propre, pour tout observateur."
+      }
+    },
+    "realWire": {
+      "screenSummary": {
+        "playArea": "Un fil de cuivre : une rangée d'ions au repos dans le laboratoire et une rangée d'électrons qui dérivent. Une charge d'essai se déplace à côté. Des flèches montrent les forces électrique et magnétique.",
+        "controlArea": "Les commandes règlent le référentiel de l'observateur, la vitesse de dérive, la vitesse, la distance et le signe de la charge, et l'exagération de l'espacement dessiné.",
+        "interactionHint": "Passez au référentiel de la charge et comparez l'apparente neutralité du fil à la force sur la charge. Augmentez ensuite la vitesse de la charge."
+      },
+      "currentDetailsPattern": "Les électrons dérivent à {{driftSpeed}}, soit un courant de {{current}}. La charge d'essai se déplace à {{testSpeed}} dans le laboratoire, à {{distance}} du fil. {{frame}} {{note}}.",
+      "controls": {
+        "driftSpeedHelp": "Vitesse des électrons au laboratoire. Elle fixe le courant.",
+        "testSpeedHelp": "Vitesse de la charge d'essai au laboratoire, sur une échelle logarithmique allant de la dérive à un faisceau d'électrons.",
+        "distanceHelp": "Distance entre la charge d'essai et l'axe du fil.",
+        "exaggerationHelp": "Multiplie l'écart d'espacement dans le dessin seulement. Les valeurs affichées ne changent pas."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

@@ -1,27 +1,158 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Magnetismo relativista",
   "screens": {
-    "sim": "Simulación"
+    "twoFrames": "Dos sistemas",
+    "realWire": "Cable real"
+  },
+  "common": {
+    "labFrame": "Sistema del laboratorio",
+    "chargeFrame": "Sistema de la carga<br>(al soltarla)",
+    "observerSpeedPattern": "Velocidad del observador w = {{speed}}",
+    "testCharge": "Carga de prueba q",
+    "positron": "+e (positrón)",
+    "electron": "−e (electrón)",
+    "readoutsHeading": "En este sistema, al soltarla",
+    "netDensity": "Carga neta λ<sub>neta</sub>",
+    "electricField": "Campo eléctrico E",
+    "magneticField": "Campo magnético B",
+    "electricForce": "Fuerza eléctrica F<sub>E</sub>",
+    "magneticForce": "Fuerza magnética F<sub>B</sub>",
+    "totalForce": "Fuerza total F",
+    "distance": "Distancia s"
+  },
+  "units": {
+    "speedOfLightPattern": "{{value}}c",
+    "metresPerSecondPattern": "{{value}} m/s",
+    "millimetresPerSecondPattern": "{{value}} mm/s",
+    "centimetresPattern": "{{value}} cm",
+    "millimetresPattern": "{{value}} mm",
+    "microcoulombsPerMetrePattern": "{{value}} µC/m",
+    "coulombsPerMetrePattern": "{{value}} C/m",
+    "chargesPerMetrePattern": "{{value}} e/m",
+    "kilovoltsPerMetrePattern": "{{value}} kV/m",
+    "voltsPerMetrePattern": "{{value}} V/m",
+    "milliteslaPattern": "{{value}} mT",
+    "teslaPattern": "{{value}} T",
+    "femtonewtonsPattern": "{{value}} fN",
+    "newtonsPattern": "{{value}} N",
+    "amperesPattern": "{{value}} A",
+    "nanosecondsPattern": "{{value}} ns"
+  },
+  "twoFrames": {
+    "rowSpeed": "Rapidez de las filas v",
+    "testSpeed": "Rapidez de la carga u",
+    "showOwnSpacing": "Mostrar espaciado propio",
+    "ownSpacingPattern": "Espaciado en el sistema propio de cada fila: {{spacing}}",
+    "positiveDensity": "Fila positiva λ<sub>+</sub>",
+    "negativeDensity": "Fila negativa λ<sub>−</sub>",
+    "spacing": "Espaciado (+), (−)",
+    "spacingValuePattern": "{{positive}}, {{negative}} cm",
+    "positiveRowSpeedPattern": "Fila positiva: {{speed}}",
+    "negativeRowSpeedPattern": "Fila negativa: {{speed}}",
+    "chargeSpeedPattern": "Carga de prueba: {{speed}}",
+    "rulerLabel": "x′ (cm)",
+    "forceScalePattern": "Escala de fuerzas: {{force}}",
+    "distanceAxis": "Distancia (cm)",
+    "chargeClockAxis": "Tiempo propio de la carga τ (ns)",
+    "observerClockAxis": "Tiempo del observador t′ (ns)",
+    "graphClockHeading": "Gráfica en función del",
+    "chargeClock": "Tiempo propio de la carga τ",
+    "observerClock": "Tiempo del observador t′",
+    "releaseHeading": "Soltar la carga",
+    "predict": "Predecir…"
+  },
+  "prediction": {
+    "attractQuestion": "La carga está en reposo en este sistema, así que no hay fuerza magnética. ¿Qué la atrae hacia el cable?",
+    "repelQuestion": "La carga está en reposo en este sistema, así que no hay fuerza magnética. ¿Qué la aleja del cable?",
+    "nothing": "Nada. La fuerza desaparece.",
+    "netCharge": "El cable tiene una carga neta en este sistema.",
+    "magnetic": "Una fuerza magnética, porque las cargas del cable se mueven.",
+    "nothingFeedback": "No exactamente. La carga sigue acelerando, y todos los observadores deben coincidir en ello.",
+    "netChargeFeedback": "Correcto. Las filas se contraen de forma distinta y dejan una carga neta y un campo eléctrico.",
+    "magneticFeedback": "No exactamente. Hay un campo magnético, pero su fuerza sobre una carga es proporcional a la rapidez de esa carga, que aquí es cero.",
+    "close": "Cerrar",
+    "hiddenValue": "?"
+  },
+  "realWire": {
+    "driftSpeed": "Rapidez de deriva",
+    "testSpeed": "Rapidez de la carga u",
+    "driftLandmark": "deriva",
+    "soundLandmark": "sonido",
+    "beamLandmark": "haz",
+    "exaggeration": "Exagerar el espaciado",
+    "exaggerationPattern": "×{{factor}}",
+    "trueScaleNote": "Espaciado a escala",
+    "exaggeratedNotePattern": "Diferencia de espaciado exagerada ×{{factor}}",
+    "offScaleNotePattern": "Diferencia de espaciado exagerada ×{{factor}}: fuera de escala",
+    "ionSpeedPattern": "Iones de cobre: {{speed}}",
+    "electronSpeedPattern": "Electrones: {{speed}}",
+    "chargeSpeedPattern": "Carga de prueba: {{speed}}",
+    "current": "Corriente I (lab.)",
+    "netCharges": "λ<sub>neta</sub> en cargas",
+    "weightRatio": "F ÷ peso del electrón",
+    "fractionTerm": "Fracción desequilibrada",
+    "mobileTerm": "Carga móvil Λ",
+    "netTerm": "Carga neta",
+    "equationHeading": "Una fracción diminuta de una carga enorme",
+    "ownSpacingPattern": "Espaciado de los electrones en su propio sistema: mayor que en el laboratorio en una fracción {{fraction}}"
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "frameSlider": "Sistema del observador",
+      "frameSliderHelp": "Mueve al observador del sistema del laboratorio al sistema donde la carga está en reposo al soltarla.",
+      "testChargeHelp": "Elige una carga de prueba positiva o negativa.",
+      "resetAllHelp": "Devuelve la pantalla a su estado inicial.",
+      "resetAllResponse": "Todo restablecido. Sistema del laboratorio.",
+      "towardWire": "hacia el cable",
+      "awayFromWire": "alejándose del cable",
+      "labPattern": "Sistema del laboratorio. El cable es neutro. La fuerza es totalmente magnética, {{total}} {{direction}}.",
+      "betweenPattern": "Observador en movimiento a {{speed}}. Carga neta {{netCharge}}. Fuerza eléctrica {{electric}} y fuerza magnética {{magnetic}}, juntas {{total}} {{direction}}.",
+      "chargePattern": "Sistema de la carga. La carga está en reposo. Carga neta {{netCharge}}. La fuerza es totalmente eléctrica, {{total}} {{direction}}.",
+      "noForce": "No hay corriente, así que no hay fuerza en ningún sistema.",
+      "answerHidden": "Una predicción espera tu respuesta. La carga neta y la fuerza eléctrica están ocultas hasta que elijas."
+    },
+    "twoFrames": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "Un cable formado por dos filas de carga, positiva y negativa, que se mueven en sentidos opuestos. Una carga de prueba se mueve a su lado. Las flechas muestran las fuerzas eléctrica y magnética. Una gráfica muestra la distancia de la carga al cable.",
+        "controlArea": "Los controles ajustan el sistema del observador, las rapideces, la distancia y el signo de la carga. Los botones sueltan la carga y piden una predicción.",
+        "interactionHint": "Mueve el control del sistema del laboratorio al de la carga y sigue las fuerzas."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "En el laboratorio, las filas se mueven a {{rowSpeed}} y la carga de prueba a {{testSpeed}}, a {{distance}} del cable. {{frame}}",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "rowSpeedHelp": "Rapidez de cada fila en el laboratorio. La fila positiva va a la derecha y la negativa a la izquierda.",
+        "testSpeedHelp": "Rapidez de la carga de prueba en el laboratorio al soltarla.",
+        "distanceHelp": "Distancia de la carga de prueba al cable al soltarla.",
+        "showOwnSpacingHelp": "Dibuja bajo el cable el espaciado de cada fila en su propio sistema.",
+        "restart": "Volver al inicio",
+        "restartHelp": "Devuelve la carga al punto donde se soltó.",
+        "graphClockHelp": "Elige el reloj usado en el eje horizontal de la gráfica.",
+        "predictHelp": "Pasa al sistema de la carga, oculta la carga neta y la fuerza eléctrica, y pregunta qué actúa sobre la carga.",
+        "predictionChoices": "Tu predicción",
+        "closeHelp": "Cierra la pregunta y vuelve a mostrar todo."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "ownSpacingShown": "Espaciado propio visible.",
+        "ownSpacingHidden": "Espaciado propio oculto.",
+        "restarted": "Carga de vuelta en el punto de inicio.",
+        "runFinishedPattern": "Fin del movimiento. La carga está a {{distance}} del cable tras {{time}} de su tiempo propio, para todo observador."
+      }
+    },
+    "realWire": {
+      "screenSummary": {
+        "playArea": "Un cable de cobre: una fila de iones en reposo en el laboratorio y una fila de electrones a la deriva. Una carga de prueba se mueve a su lado. Las flechas muestran las fuerzas eléctrica y magnética.",
+        "controlArea": "Los controles ajustan el sistema del observador, la rapidez de deriva, la rapidez, la distancia y el signo de la carga, y cuánto exagera el dibujo el espaciado.",
+        "interactionHint": "Ve al sistema de la carga y compara lo neutro que parece el cable con la fuerza sobre la carga. Después aumenta la rapidez de la carga."
+      },
+      "currentDetailsPattern": "Los electrones derivan a {{driftSpeed}}, una corriente de {{current}}. La carga de prueba se mueve a {{testSpeed}} en el laboratorio, a {{distance}} del cable. {{frame}} {{note}}.",
+      "controls": {
+        "driftSpeedHelp": "Rapidez de los electrones en el laboratorio. Determina la corriente.",
+        "testSpeedHelp": "Rapidez de la carga de prueba en el laboratorio, en escala logarítmica desde la deriva hasta un haz de electrones.",
+        "distanceHelp": "Distancia de la carga de prueba al eje del cable.",
+        "exaggerationHelp": "Multiplica la diferencia de espaciado solo en el dibujo. Los valores no cambian."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }

@@ -1,18 +1,22 @@
-# SceneryStack Template
+# Relativistic Magnetism
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-A reusable SceneryStack simulation template for one or N screens, built with
-[SceneryStack](https://scenerystack.org/), Vite 8, TypeScript 7, and Biome 2.
+See magnetism emerge from length contraction: slide from the lab frame to a moving charge's rest frame and watch the magnetic force beside a wire become an electric one.
 
 ## Features
 
-- SceneryStack scaffold with model/view separation (`rename` + `scaffold-screens` for one or N screens)
-- English, Spanish, and French localization via `StringManager`
-- Default and projector color profiles
-- Progressive Web App (installable, offline-capable)
-- Git hooks for Biome pre-commit checks
-- Shared GitHub Actions CI via `OpenLyceum/Baton`
+- **Two Frames:** slide continuously from the lab frame to a moving charge's rest frame. Two rows of
+  charge contract by different amounts, the neutral wire becomes charged, and the magnetic force gives
+  way to an electric one
+- **Release the charge** and see that every observer records the same distance from the wire at each
+  reading of the charge's own clock
+- **Prediction prompt:** what pulls on a charge that is at rest, when there is no magnetic force?
+- **Real Wire:** the same physics in copper, where an imbalance of about 1 part in 10²⁵ still gives a
+  force, with an exaggeration control that keeps the contraction visible
+- Live readouts of charge densities, spacing, fields and forces in the observer's frame
+- English, Spanish and French; default and projector colors; keyboard and screen-reader support
+- Installable, offline-capable Progressive Web App
 
 ## Quick Start
 
@@ -46,12 +50,9 @@ npm start        # dev server → http://localhost:5173
 | `npm run format` | Auto-format all files |
 | `npm run fix` | Lint + auto-fix |
 | `npm run icons` | Regenerate PNG icons from `public/icons/icon.svg` |
-| `npm run rename` | Sim-level fork/rename (`--id`, `--name`) |
-| `npm run scaffold-screens` | Emit N fleet-named screen packages from `sim-screen/` (`--shared-model` optional) |
 | `npm run release` | `check && lint && build && test`, then version patch + push tags |
 | `npm run clean` | Remove `dist/` |
 
-New sims start at `version: "0.0.0"` in `package.json`. Bump only when cutting a release (for example `npm version patch` and a matching git tag). Keep `name` in kebab-case; it is separate from the SceneryStack sim identifier in `src/init.ts`, which reads its `version` from `package.json`.
 
 ## Tech Stack
 

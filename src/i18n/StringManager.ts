@@ -54,43 +54,6 @@ const stringProperties = LocalizedString.getNestedStringProperties({
   es: stringsEs,
 });
 
-// seed:reference-string-types:start
-/**
- * Explicit shape of one screen's `a11y.<screenKey>` group, exposed by
- * {@link StringManager.getSimA11yStrings}. Keep this in sync with `strings_en.json` —
- * a locale key rename that is not mirrored here fails at the getter return (not silently).
- */
-export type SimScreenA11yStrings = {
-  readonly screenSummary: {
-    readonly playAreaStringProperty: ReadOnlyProperty<string>;
-    readonly controlAreaStringProperty: ReadOnlyProperty<string>;
-    readonly interactionHintStringProperty: ReadOnlyProperty<string>;
-  };
-  readonly currentDetailsStringProperty: ReadOnlyProperty<string>;
-  readonly controls: {
-    readonly exampleControlStringProperty: ReadOnlyProperty<string>;
-    readonly resetAllHelpStringProperty: ReadOnlyProperty<string>;
-  };
-  readonly responses: {
-    readonly resetAllStringProperty: ReadOnlyProperty<string>;
-  };
-};
-
-/** Explicit `a11y` tree exposed by {@link StringManager.getA11yStrings}: one group per screen. */
-export type SimA11yStrings = {
-  readonly sim: SimScreenA11yStrings;
-};
-
-/**
- * Explicit Preferences → Simulation labels from {@link StringManager.getPreferences}.
- * Same sync rule as {@link SimA11yStrings}.
- */
-export type SimPreferenceStrings = {
-  readonly titleStringProperty: ReadOnlyProperty<string>;
-  readonly exampleToggleStringProperty: ReadOnlyProperty<string>;
-};
-// seed:reference-string-types:end
-
 /**
  * StringManager is a singleton that provides typed access to all localized
  * strings. Use `StringManager.getInstance()` everywhere — never construct it
@@ -123,42 +86,59 @@ export class StringManager {
    * Each property updates automatically when the locale changes.
    */
   public getScreenNames(): {
-    readonly simStringProperty: ReadOnlyProperty<string>;
+    readonly twoFramesStringProperty: ReadOnlyProperty<string>;
+    readonly realWireStringProperty: ReadOnlyProperty<string>;
   } {
     return {
-      simStringProperty: stringProperties.screens.simStringProperty,
+      twoFramesStringProperty: stringProperties.screens.twoFramesStringProperty,
+      realWireStringProperty: stringProperties.screens.realWireStringProperty,
     };
   }
 
-  /**
-   * Accessibility (Interactive Description) StringProperties for every screen.
-   *
-   * Returns the whole reactive `a11y` tree, one group per screen key. Screens
-   * normally read their own group through {@link getSimA11yStrings}.
-   */
-  public getA11yStrings(): SimA11yStrings {
+  /** Labels shared by both screens. */
+  public getCommonStrings() {
+    return stringProperties.common;
+  }
+
+  /** Value-with-unit patterns; units are SI symbols and are not translated. */
+  public getUnitStrings() {
+    return stringProperties.units;
+  }
+
+  /** Visible strings for the Two Frames screen. */
+  public getTwoFramesStrings() {
+    return stringProperties.twoFrames;
+  }
+
+  /** The prediction prompt: question, choices and feedback. */
+  public getPredictionStrings() {
+    return stringProperties.prediction;
+  }
+
+  /** Visible strings for the Real Wire screen. */
+  public getRealWireStrings() {
+    return stringProperties.realWire;
+  }
+
+  /** Accessibility strings for every screen, one group per screen key. */
+  public getA11yStrings() {
     return stringProperties.a11y;
   }
 
-  /**
-   * The Sim screen's `a11y.sim` group, used by the parallel DOM:
-   *   - `screenSummary.*` — play-area / control-area overview and an interaction
-   *     hint, read by `SimScreenSummaryContent`.
-   *   - `currentDetails` — a paragraph describing the simulation's current state.
-   *     In a real sim, derive a live version from model Properties (see
-   *     LunarLander's ScreenSummaryContent for the canonical pattern).
-   *
-   * Add `accessibleName` / `accessibleHelpText` strings for this screen's controls
-   * to the same group.
-   */
-  public getSimA11yStrings(): SimScreenA11yStrings {
-    return stringProperties.a11y.sim;
+  /** Accessibility strings for the Two Frames screen. */
+  public getTwoFramesA11yStrings() {
+    return stringProperties.a11y.twoFrames;
+  }
+
+  /** Accessibility strings for the Real Wire screen. */
+  public getRealWireA11yStrings() {
+    return stringProperties.a11y.realWire;
   }
 
   /**
    * Simulation-specific preference labels shown in Preferences → Simulation.
    */
-  public getPreferences(): SimPreferenceStrings {
+  public getPreferences() {
     return stringProperties.preferences;
   }
 }

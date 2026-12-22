@@ -1,20 +1,23 @@
 {
-  "name": "scenerystack-template",
+  "name": "relativistic-magnetism",
   "version": "0.0.0",
   "private": true,
-  "description": "GitHub template for OpenLyceum SceneryStack sims (rename + scaffold-screens for one or N screens).",
+  "description": "See magnetism emerge from length contraction: slide from the lab frame to a moving charge's rest frame and watch the magnetic force beside a wire become an electric one.",
   "keywords": [
-    "template",
     "simulation",
     "SceneryStack",
     "interactive",
     "physics",
     "education",
-    "pwa"
+    "pwa",
+    "special relativity",
+    "magnetism",
+    "length contraction"
   ],
+  "homepage": "https://openlyceum.github.io/RelativisticMagnetism",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OpenLyceum/SceneryStackTemplate.git"
+    "url": "https://github.com/OpenLyceum/RelativisticMagnetism.git"
   },
   "license": "AGPL-3.0-or-later",
   "type": "module",
@@ -34,8 +37,6 @@
     "prepare": "test \"$(git rev-parse --show-toplevel 2>/dev/null)\" = \"$PWD\" && git config core.hooksPath .githooks || true",
     "preview": "vite preview",
     "release": "npm run check && npm run lint && npm run check:architecture && npm run build && npm test && npm version patch && git push && git push --tags",
-    "rename": "node scripts/rename-sim.ts",
-    "scaffold-screens": "node scripts/scaffold-screens.ts",
     "start": "vite",
     "test": "vitest run",
     "test:architecture": "node --test tests/*.node-test.ts",
@@ -83,5 +84,8 @@
   },
   "allowScripts": {
     "@swc/core": false
+  },
+  "openlyceum": {
+    "template": "fb4eafda556782eba5fbd03067cd1736c4897ad3"
   }
 }

@@ -1,27 +1,158 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Relativistic Magnetism",
   "screens": {
-    "sim": "Sim"
+    "twoFrames": "Two Frames",
+    "realWire": "Real Wire"
+  },
+  "common": {
+    "labFrame": "Lab frame",
+    "chargeFrame": "Charge's frame<br>(at release)",
+    "observerSpeedPattern": "Observer's speed w = {{speed}}",
+    "testCharge": "Test charge q",
+    "positron": "+e (positron)",
+    "electron": "−e (electron)",
+    "readoutsHeading": "In this frame, at release",
+    "netDensity": "Net charge λ<sub>net</sub>",
+    "electricField": "Electric field E",
+    "magneticField": "Magnetic field B",
+    "electricForce": "Electric force F<sub>E</sub>",
+    "magneticForce": "Magnetic force F<sub>B</sub>",
+    "totalForce": "Total force F",
+    "distance": "Distance s"
+  },
+  "units": {
+    "speedOfLightPattern": "{{value}}c",
+    "metresPerSecondPattern": "{{value}} m/s",
+    "millimetresPerSecondPattern": "{{value}} mm/s",
+    "centimetresPattern": "{{value}} cm",
+    "millimetresPattern": "{{value}} mm",
+    "microcoulombsPerMetrePattern": "{{value}} µC/m",
+    "coulombsPerMetrePattern": "{{value}} C/m",
+    "chargesPerMetrePattern": "{{value}} e/m",
+    "kilovoltsPerMetrePattern": "{{value}} kV/m",
+    "voltsPerMetrePattern": "{{value}} V/m",
+    "milliteslaPattern": "{{value}} mT",
+    "teslaPattern": "{{value}} T",
+    "femtonewtonsPattern": "{{value}} fN",
+    "newtonsPattern": "{{value}} N",
+    "amperesPattern": "{{value}} A",
+    "nanosecondsPattern": "{{value}} ns"
+  },
+  "twoFrames": {
+    "rowSpeed": "Row speed v",
+    "testSpeed": "Charge speed u",
+    "showOwnSpacing": "Show own-frame spacing",
+    "ownSpacingPattern": "Spacing in each row's own frame: {{spacing}}",
+    "positiveDensity": "Positive row λ<sub>+</sub>",
+    "negativeDensity": "Negative row λ<sub>−</sub>",
+    "spacing": "Spacing (+), (−)",
+    "spacingValuePattern": "{{positive}}, {{negative}} cm",
+    "positiveRowSpeedPattern": "Positive row: {{speed}}",
+    "negativeRowSpeedPattern": "Negative row: {{speed}}",
+    "chargeSpeedPattern": "Test charge: {{speed}}",
+    "rulerLabel": "x′ (cm)",
+    "forceScalePattern": "Force scale: {{force}}",
+    "distanceAxis": "Distance (cm)",
+    "chargeClockAxis": "Charge's own time τ (ns)",
+    "observerClockAxis": "Observer's time t′ (ns)",
+    "graphClockHeading": "Graph against",
+    "chargeClock": "Charge's own time τ",
+    "observerClock": "Observer's time t′",
+    "releaseHeading": "Release the charge",
+    "predict": "Predict…"
+  },
+  "prediction": {
+    "attractQuestion": "The charge is at rest in this frame, so there is no magnetic force. What pulls it toward the wire?",
+    "repelQuestion": "The charge is at rest in this frame, so there is no magnetic force. What pushes it away from the wire?",
+    "nothing": "Nothing. The force disappears.",
+    "netCharge": "The wire has a net charge in this frame.",
+    "magnetic": "A magnetic force, because the wire's charges are moving.",
+    "nothingFeedback": "Not quite. The charge still accelerates, and all observers must agree on that.",
+    "netChargeFeedback": "Correct. The rows contract by different amounts, leaving a net charge and an electric field.",
+    "magneticFeedback": "Not quite. There is a magnetic field, but its force on a charge is proportional to the charge's own speed, which is zero here.",
+    "close": "Close",
+    "hiddenValue": "?"
+  },
+  "realWire": {
+    "driftSpeed": "Drift speed",
+    "testSpeed": "Charge speed u",
+    "driftLandmark": "drift",
+    "soundLandmark": "sound",
+    "beamLandmark": "beam",
+    "exaggeration": "Exaggerate spacing",
+    "exaggerationPattern": "×{{factor}}",
+    "trueScaleNote": "Spacing drawn to scale",
+    "exaggeratedNotePattern": "Difference in spacing exaggerated ×{{factor}}",
+    "offScaleNotePattern": "Difference in spacing exaggerated ×{{factor}}: off scale",
+    "ionSpeedPattern": "Copper ions: {{speed}}",
+    "electronSpeedPattern": "Electrons: {{speed}}",
+    "chargeSpeedPattern": "Test charge: {{speed}}",
+    "current": "Current I (lab)",
+    "netCharges": "λ<sub>net</sub> in charges",
+    "weightRatio": "F ÷ electron's weight",
+    "fractionTerm": "Fraction out of balance",
+    "mobileTerm": "Mobile charge Λ",
+    "netTerm": "Net charge",
+    "equationHeading": "A tiny fraction of an enormous charge",
+    "ownSpacingPattern": "Electrons' spacing in their own frame: larger than in the lab by a fraction {{fraction}}"
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "frameSlider": "Observer's frame",
+      "frameSliderHelp": "Moves the observer from the lab frame to the frame where the charge is at rest when released.",
+      "testChargeHelp": "Choose a positive or a negative test charge.",
+      "resetAllHelp": "Returns the screen to its starting state.",
+      "resetAllResponse": "Everything reset. Lab frame.",
+      "towardWire": "toward the wire",
+      "awayFromWire": "away from the wire",
+      "labPattern": "Lab frame. The wire is neutral. The force is entirely magnetic, {{total}} {{direction}}.",
+      "betweenPattern": "Observer moving at {{speed}}. Net charge {{netCharge}}. Electric force {{electric}} and magnetic force {{magnetic}}, together {{total}} {{direction}}.",
+      "chargePattern": "Charge's frame. The charge is at rest. Net charge {{netCharge}}. The force is entirely electric, {{total}} {{direction}}.",
+      "noForce": "There is no current, so there is no force in any frame.",
+      "answerHidden": "A prediction is waiting for your answer. The net charge and the electric force are hidden until you choose."
+    },
+    "twoFrames": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "A wire made of two rows of charge, positive and negative, moving in opposite directions. A test charge moves beside it. Arrows show the electric and magnetic forces. A graph shows the charge's distance from the wire.",
+        "controlArea": "Controls set the observer's frame, the speeds, the distance and the sign of the charge. Buttons release the charge and ask for a prediction.",
+        "interactionHint": "Move the frame slider from the lab frame to the charge's frame and follow the forces."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "The rows move at {{rowSpeed}} in the lab, and the test charge at {{testSpeed}}, {{distance}} from the wire. {{frame}}",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "rowSpeedHelp": "Lab speed of each row. The positive row moves right and the negative row moves left.",
+        "testSpeedHelp": "Lab speed of the test charge when it is released.",
+        "distanceHelp": "Distance of the test charge from the wire when it is released.",
+        "showOwnSpacingHelp": "Draws the spacing each row has in its own rest frame, under the wire.",
+        "restart": "Return to release",
+        "restartHelp": "Puts the charge back where it was released.",
+        "graphClockHelp": "Choose the clock used on the graph's horizontal axis.",
+        "predictHelp": "Moves to the charge's frame, hides the net charge and the electric force, and asks what acts on the charge.",
+        "predictionChoices": "Your prediction",
+        "closeHelp": "Closes the question and shows everything again."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "ownSpacingShown": "Own-frame spacing shown.",
+        "ownSpacingHidden": "Own-frame spacing hidden.",
+        "restarted": "Charge back at the point of release.",
+        "runFinishedPattern": "Run finished. The charge is {{distance}} from the wire after {{time}} of its own time, for every observer."
+      }
+    },
+    "realWire": {
+      "screenSummary": {
+        "playArea": "A copper wire: a row of ions at rest in the lab and a row of drifting electrons. A test charge moves beside it. Arrows show the electric and magnetic forces.",
+        "controlArea": "Controls set the observer's frame, the drift speed, the charge's speed, distance and sign, and how much the drawing exaggerates the spacing.",
+        "interactionHint": "Go to the charge's frame and compare how neutral the wire looks with the force on the charge. Then raise the charge's speed."
+      },
+      "currentDetailsPattern": "Electrons drift at {{driftSpeed}}, a current of {{current}}. The test charge moves at {{testSpeed}} in the lab, {{distance}} from the wire. {{frame}} {{note}}.",
+      "controls": {
+        "driftSpeedHelp": "Speed of the electrons in the lab. It sets the current.",
+        "testSpeedHelp": "Lab speed of the test charge, on a logarithmic scale from electron drift to an electron beam.",
+        "distanceHelp": "Distance of the test charge from the wire's axis.",
+        "exaggerationHelp": "Multiplies the difference in spacing in the drawing only. The readouts do not change."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }

@@ -1,144 +1,73 @@
-# Implementation Notes - SceneryStack Template
+# Relativistic Magnetism — Implementation Notes
 
-Developer-facing notes on the **SceneryStackTemplate** scaffold. **Replace and expand this file when
-forking** to describe your sim's real architecture, following the outline in
-[Baton `doc/sim-docs.md`](https://github.com/OpenLyceum/Baton/blob/main/doc/sim-docs.md)
-(Architecture, Key design decisions, sim-specific sections, Testing). The sections below about
-the template itself (forking checklist, multi-screen, PWA, stubs) do not belong in a sim's notes.
-Until then, this documents what the template provides out of the box.
+How the code is put together and why. Physics and numbers: [model.md](./model.md).
 
-## Architecture Overview
-
-SceneryStackTemplate is the fleet-canonical starting point for new SceneryStack sims (one or N screens).
-It demonstrates Model–View separation, color profiles, localization, reset behavior, accessibility
-reference wiring, and reusable common components — **without** domain physics.
+## Architecture
 
 ```
-main.ts
-  └─ SimScreen             (Screen<SimModel, SimScreenView>)
-       ├─ SimModel          state + logic  (src/sim-screen/model/)  ← stub: add physics here
-       └─ SimScreenView     visuals        (src/sim-screen/view/)
-            ├─ SimScreenSummaryContent     (PDOM overview — reference a11y pattern)
-            └─ SimKeyboardHelpContent      (keyboard help dialog)
-
-src/common/
-  ├─ SimPanel.ts           pre-themed panel (uses SimColors)
-  ├─ SimButtonOptions.ts   flat button / combo-box option bundles
-  └─ TimeModel.ts          composable play/pause + elapsed time
-
-src/preferences/
-  ├─ SimPreferencesModel   sim-specific pref state
-  ├─ SimPreferencesNode    pref UI in Preferences → Simulation
-  └─ simQueryParameters    QueryStringMachine declarations
+src/
+  common/
+    model/frameTransform.ts   pure: boosts of density, current and velocity; fields; forces
+    model/FrameModel.ts       the observer, composed by both screen models
+    view/                     frame slider, charge rows, force arrows, chart frame, formatting
+  two-frames/
+    model/trajectory.ts       pure: the released charge's motion
+    model/TwoFramesModel.ts   inputs, plus everything derived from them
+  real-wire/
+    model/copper.ts           pure: mobile charge, electron excess, drawn excess
+    model/RealWireModel.ts
 ```
 
-Data flows Model → View through AXON `Property` objects (`.link()` / `.lazyLink()`). The view never
-integrates physics; the model never imports scenery.
+Models store only the student's inputs. One derived object per screen (`ReleaseState`, `WireState`)
+holds everything the observer measures, and the views read from it. The screens share formulas and
+components but no state.
 
-## Forking checklist
+## Key design decisions
 
-### Automated rename + scaffold (recommended)
+- **The slider stores a fraction, not a speed.** The observer stays in the charge's frame when u
+  changes, and the endpoints are exact: `boostVelocity(u, u)` is 0, so the magnetic force is too.
+  `FrameSliderNode` also rounds shift + arrow steps, which skip `constrainValue`, so that repeated
+  0.01 steps reach exactly 0 and 1.
+- **Net charge is transformed, never summed.** An imbalance of 10⁻²⁵ vanishes in double precision if
+  the two species are added. `boostSource` works from the current instead.
+- **The run's clock is proper time.** Pausing and moving the frame slider shows the same event to a
+  different observer. Changing the setup returns the charge to the release point.
+- **The path is integrated once, in the lab.** Other frames get transformed events, so observers
+  cannot drift apart. `eventAt` takes a partial Runge–Kutta step from the table instead of
+  interpolating.
+- **Charge rows have no stored phase.** Each is drawn at x′ = na′ + v′t′, so any frame and any time
+  can be drawn directly, and everything pivots about the release event.
+- **The arrow scale ignores the observer.** `forceScale` uses the force in the charge's frame, the
+  largest any observer measures. Rescaling with the slider would hide the growth by γ_u. On Real Wire,
+  forces span many decades, so each setup is normalized and the readouts carry the size.
+- **Arrows describe the instant of release.** They stay at the release point during a run, because the
+  magnetic force is exactly zero in the charge's frame only at that instant.
+- **The graph's axes follow the setup, not the observer.** Both clocks share one time axis, so the
+  curve visibly stays put on the charge's clock and changes on the observer's.
 
-```sh
-npm run rename -- --id my-sim --name "My Simulation"
-npm run scaffold-screens -- --screens Intro,Lab   # or omit --screens for one screen
-npm run check
-```
+## Formatting
 
-Or from the workspace: `Baton/scripts/create-sim.sh --repo MySim --name "My Simulation"`.
+Values are strings with Unicode superscripts so that one string can be both spoken and drawn.
+`ReadoutText` converts the superscripts to RichText markup, because common fonts draw them unevenly.
 
-`scripts/rename-sim.ts` updates sim-level identifiers (package id, Colors, Preferences).
-`scripts/scaffold-screens.ts` emits fleet-named screen folders and wires main/strings/icons.
+## Accessibility
 
-### Manual steps (after rename/scaffold or if skipping the scripts)
+- `createFrameDescriptionProperty` writes the sentence for the current frame. The slider speaks it
+  after each move and the screen summary contains it, so the two always agree.
+- While a prediction is pending that sentence is replaced, so it does not give the answer away.
+- Opening the prompt hides the button that had focus, so focus moves to the first choice.
+- Electric arrows are solid; magnetic arrows are hollow and dashed.
 
-1. **`doc/model.md`** — educator physics (equations, ranges, simplifications).
-2. **`doc/implementation-notes.md`** — this file, rewritten for your architecture.
-3. **Screen model(s)** — real Properties, `step(dt)`, `reset()`; compose `TimeModel` if animated.
-4. **Screen view(s)** — play area + controls; wire `ResetAllButton` to `model.reset()`.
-5. **`*Colors.ts`** — sim palette (default + projector profiles).
-6. **Locale JSON** — title, strings, `a11y` keys; register locales in `init.ts`.
-7. **`public/icons/icon.svg`** → `npm run icons`; align theme color in `index.html` / vite config.
-8. **`tests/setup.ts`** — `init({ name: … })` must match `package.json` name after rename.
-9. **`AGENTS.md`** — sim-specific file map and pitfalls for AI assistants.
+## Testing
 
-## Common components (keep when forking)
+- `tests/frameTransform.test.ts` checks the worked example in `model.md`, the invariants over a grid of
+  speeds, and that the magnetic force only falls along the slider.
+- `tests/trajectory.test.ts` checks conserved quantities and compares the path with an independent
+  integration in the charge's frame.
+- `tests/RealWireModel.test.ts` checks the copper table, including the values double precision could lose.
+- Nothing is created at runtime and views are never disposed, so the memory-leak suite covers `TimeModel`
+  and checks that using the screen models adds no listeners.
 
-### SimPanel
+## Known gaps
 
-Every control panel should use `SimPanel` so projector-mode switching is automatic:
-
-```typescript
-import { SimPanel } from "../../common/SimPanel.js";
-const panel = new SimPanel(content);
-const panelWide = new SimPanel(content, { xMargin: 20 });
-```
-
-### TimeModel
-
-Compose into your screen model for animation (do not subclass `TimeModel`):
-
-```typescript
-export class MyModel implements TModel {
-  public readonly timer = new TimeModel();  // { initiallyPlaying: true } to auto-play
-
-  public step(dt: number): void {
-    if (!this.timer.isPlayingProperty.value) return;
-    this.stepOnce(dt);
-  }
-  public stepOnce(dt: number): void {  // step-forward calls this while paused
-    this.timer.advance(dt);
-    // physics uses this.timer.timeProperty.value
-  }
-  public reset(): void { this.timer.reset(); /* restore initial state */ }
-}
-```
-
-Wire `TimeControlNode` to `model.timer.isPlayingProperty` in the view (plus
-`timeSpeedProperty` / `timeSpeeds` when using `timeSpeedMultipliers`). The file is
-template-owned; configure it through options rather than editing a copy.
-
-### SimButtonOptions
-
-Spread flat button options into every push/round button and `TimeControlNode` (see `AGENTS.md`).
-Use `SIM_COMBO_BOX_OPTIONS` + `LIGHT_SURFACE_TEXT_FILL` for light control surfaces on dark panels.
-
-## Accessibility (reference implementation)
-
-The template is the **canonical OpenLyceum a11y reference**:
-
-- PDOM `accessibleName` on interactive nodes (prefer live `StringProperty`s).
-- `SimScreenSummaryContent` with a live `currentDetailsContent` `DerivedProperty` over model state.
-- Explicit `pdomOrder` + `SimKeyboardHelpContent`.
-- Strings under `a11y.<screenKey>` in locale JSON → `StringManager.getSimA11yStrings()` (per screen) and `getA11yStrings()` (whole tree).
-
-Full checklist: [Baton/ACCESSIBILITY.md](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md).
-
-## Testing (fleet layout — keep when forking)
-
-| Path | Purpose |
-|---|---|
-| `vitest.config.ts` | `happy-dom`; `setupFiles: ["./tests/setup.ts"]`; `execArgv: ["--expose-gc"]` |
-| `tests/setup.ts` | Canvas/AudioContext mocks + `init()` before SceneryStack imports |
-| `tests/TimeModel.test.ts` | **Replace** with real model/physics tests mirroring `src/` |
-| `tests/memory-leak.test.ts` | WeakRef + `forceGC` dispose regression |
-| `tests/fuzz/fuzz.spec.ts` | Optional Playwright smoke via `?fuzz` |
-
-Run `npm test`. Expand `memory-leak.test.ts` when adding runtime-created nodes or Property links.
-
-## Multi-screen simulations
-
-Default is single-screen. To add screens, see **`doc/multi-screen.md`**: per-screen folders mirroring
-`src/sim-screen/`, `StringManager` screen-name getters, optional shared root model, a shared
-`src/common/{SimName}ScreenIcons.ts` module (`create{Screen}Icon()` factories wired as
-`homeScreenIcon` / `navigationBarIcon`), and register all screens in `main.ts`.
-
-## PWA
-
-After `npm run build`, the sim is installable offline via Workbox (`dist/manifest.webmanifest`).
-
-## Known template stubs (remove when forking)
-
-- `SimModel.step()` / `reset()` — empty placeholders until you add physics.
-- Placeholder play-area content in `SimScreenView` — replace with real UI.
-- `tests/TimeModel.test.ts` — sample only; add tests for your model under `tests/`.
+- No second current-carrying wire, and no test charge moving against the current.
