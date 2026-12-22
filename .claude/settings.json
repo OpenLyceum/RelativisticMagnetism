@@ -1,0 +1,25 @@
+{
+  "extraKnownMarketplaces": {
+    "baton": {
+      "source": {
+        "source": "github",
+        "repo": "OpenLyceum/Baton"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "scenerystack@baton": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

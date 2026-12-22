@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * 1'
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Caller must grant the scopes the reusable workflows request (CodeQL needs
+# security-events: write, dependency-review needs pull-requests: write). The repo
+# default token is read-only, so without this block reusable calls fail at startup.
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  # The weekly schedule catches dependency and upstream drift on public sims, where
+  # Actions minutes are free. On a private repo it bills ~5 minutes a week for a
+  # commit that already passed CI, so skip it there. The guard sits on the caller
+  # job because a reusable workflow that skips itself still bills a runner minute.
+  ci:
+    if: github.event_name != 'schedule' || !github.event.repository.private
+    uses: OpenLyceum/Baton/.github/workflows/ci.yml@main
+    with:
+      run-architecture: true
+      unused-mode: required
+
+  compliance:
+    if: github.event_name != 'schedule' || !github.event.repository.private
+    uses: OpenLyceum/Baton/.github/workflows/shared-compliance-check.yml@main
+
+  # Private repos have Code Security off, so the shared CodeQL and dependency-review
+  # workflows would only bill a runner minute to skip themselves. A skipped caller job
+  # bills nothing, and the guard is always true on a public repo.
+  dependency-review:
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    uses: OpenLyceum/Baton/.github/workflows/shared-dependency-review.yml@main
+
+  codeql:
+    if: ${{ !github.event.repository.private }}
+    uses: OpenLyceum/Baton/.github/workflows/shared-codeql.yml@main

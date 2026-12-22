@@ -1,0 +1,25 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # Manual dispatch, so the site can be published without waiting for a push and
+  # so a deploy that never fired can be recovered by hand. Matches Baton's own
+  # pages.yml, which carries the same pair of triggers.
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Private repos can't publish to Pages, and Baton's skip-private notice job would
+    # bill a runner minute on every push. A skipped caller job bills nothing, and the
+    # guard is always true on a public repo.
+    if: ${{ !github.event.repository.private }}
+    uses: OpenLyceum/Baton/.github/workflows/deploy.yml@main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
