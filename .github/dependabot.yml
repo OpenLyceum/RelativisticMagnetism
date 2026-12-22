@@ -16,7 +16,7 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
-    # Template-owned packages: RelativisticMagnetism's own Dependabot bumps them, and template-sync
+    # Template-owned packages: SceneryStackTemplate's own Dependabot bumps them, and template-sync
     # carries the approved versions to every sim. A bump in one sim would be drift. The update types
     # keep this to version updates: a bare name would mute security updates too.
     # scripts/check-template-pin.mjs fails when a template dependency is missing here.
