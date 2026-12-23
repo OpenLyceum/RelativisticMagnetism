@@ -6,12 +6,10 @@
   },
   "common": {
     "labFrame": "Référentiel du laboratoire",
-    "chargeFrame": "Référentiel de la charge<br>(au départ)",
     "observerSpeedPattern": "Vitesse de l'observateur w = {{speed}}",
     "testCharge": "Charge d'essai q",
     "positron": "+e (positron)",
     "electron": "−e (électron)",
-    "readoutsHeading": "Dans ce référentiel, au départ",
     "netDensity": "Charge nette λ<sub>nette</sub>",
     "electricField": "Champ électrique E",
     "magneticField": "Champ magnétique B",
@@ -39,6 +37,8 @@
     "nanosecondsPattern": "{{value}} ns"
   },
   "twoFrames": {
+    "chargeFrame": "Référentiel de la charge<br>(au départ)",
+    "readoutsHeading": "Dans ce référentiel, au départ",
     "rowSpeed": "Vitesse des rangées v",
     "testSpeed": "Vitesse de la charge u",
     "showOwnSpacing": "Afficher l'espacement propre",
@@ -74,6 +74,8 @@
     "hiddenValue": "?"
   },
   "realWire": {
+    "chargeFrame": "Référentiel de la charge",
+    "readoutsHeading": "Dans ce référentiel",
     "driftSpeed": "Vitesse de dérive",
     "testSpeed": "Vitesse de la charge u",
     "driftLandmark": "dérive",
@@ -99,7 +101,6 @@
   "a11y": {
     "common": {
       "frameSlider": "Référentiel de l'observateur",
-      "frameSliderHelp": "Déplace l'observateur du référentiel du laboratoire à celui où la charge est au repos au départ.",
       "testChargeHelp": "Choisissez une charge d'essai positive ou négative.",
       "resetAllHelp": "Remet l'écran dans son état initial.",
       "resetAllResponse": "Tout est réinitialisé. Référentiel du laboratoire.",
@@ -109,7 +110,13 @@
       "betweenPattern": "Observateur se déplaçant à {{speed}}. Charge nette {{netCharge}}. Force électrique {{electric}} et force magnétique {{magnetic}}, ensemble {{total}} {{direction}}.",
       "chargePattern": "Référentiel de la charge. La charge est au repos. Charge nette {{netCharge}}. La force est entièrement électrique, {{total}} {{direction}}.",
       "noForce": "Il n'y a pas de courant, donc pas de force, quel que soit le référentiel.",
-      "answerHidden": "Une prédiction attend votre réponse. La charge nette et la force électrique sont masquées jusqu'à votre choix."
+      "answerHidden": "Une prédiction attend votre réponse. La charge nette et la force électrique sont masquées jusqu'à votre choix.",
+      "readoutPattern": "{{label}} : {{value}}",
+      "hiddenValue": "valeur masquée jusqu'à votre réponse",
+      "velocityPattern": "{{velocity}}, {{direction}}",
+      "toTheRight": "vers la droite",
+      "toTheLeft": "vers la gauche",
+      "atRest": "au repos"
     },
     "twoFrames": {
       "screenSummary": {
@@ -117,8 +124,10 @@
         "controlArea": "Les commandes règlent le référentiel de l'observateur, les vitesses, la distance et le signe de la charge. Des boutons relâchent la charge et demandent une prédiction.",
         "interactionHint": "Déplacez le curseur du référentiel du laboratoire à celui de la charge et suivez les forces."
       },
-      "currentDetailsPattern": "Dans le laboratoire, les rangées se déplacent à {{rowSpeed}} et la charge d'essai à {{testSpeed}}, à {{distance}} du fil. {{frame}}",
+      "currentDetailsPattern": "Dans le laboratoire, les rangées se déplacent à {{rowSpeed}}. La charge d'essai, {{charge}}, est relâchée à {{testSpeed}}, à {{distance}} du fil. {{frame}} {{run}}",
+      "currentDistancePattern": "La charge est maintenant à {{distance}} du fil.",
       "controls": {
+        "frameSliderHelp": "Déplace l'observateur du référentiel du laboratoire à celui où la charge est au repos au départ.",
         "rowSpeedHelp": "Vitesse de chaque rangée au laboratoire. La rangée positive va vers la droite, la négative vers la gauche.",
         "testSpeedHelp": "Vitesse de la charge d'essai au laboratoire, au départ.",
         "distanceHelp": "Distance entre la charge d'essai et le fil au départ.",
@@ -126,12 +135,12 @@
         "restart": "Revenir au départ",
         "restartHelp": "Replace la charge à son point de départ.",
         "graphClockHelp": "Choisissez l'horloge utilisée sur l'axe horizontal du graphique.",
-        "predictHelp": "Passe au référentiel de la charge, masque la charge nette et la force électrique, et demande ce qui agit sur la charge.",
+        "predictHelp": "Passe au référentiel de la charge, masque la charge nette et la force électrique, et demande ce qui agit sur la charge. L'observateur reste dans ce référentiel jusqu'à la fermeture de la question.",
         "predictionChoices": "Votre prédiction",
         "closeHelp": "Ferme la question et réaffiche tout."
       },
       "responses": {
-        "ownSpacingShown": "Espacement propre affiché.",
+        "ownSpacingShownPattern": "Espacement propre affiché : {{spacing}}.",
         "ownSpacingHidden": "Espacement propre masqué.",
         "restarted": "Charge revenue au point de départ.",
         "runFinishedPattern": "Fin du mouvement. La charge est à {{distance}} du fil après {{time}} de son temps propre, pour tout observateur."
@@ -143,8 +152,10 @@
         "controlArea": "Les commandes règlent le référentiel de l'observateur, la vitesse de dérive, la vitesse, la distance et le signe de la charge, et l'exagération de l'espacement dessiné.",
         "interactionHint": "Passez au référentiel de la charge et comparez l'apparente neutralité du fil à la force sur la charge. Augmentez ensuite la vitesse de la charge."
       },
-      "currentDetailsPattern": "Les électrons dérivent à {{driftSpeed}}, soit un courant de {{current}}. La charge d'essai se déplace à {{testSpeed}} dans le laboratoire, à {{distance}} du fil. {{frame}} {{note}}.",
+      "currentDetailsPattern": "Les électrons dérivent à {{driftSpeed}}, soit un courant de {{current}}. La charge d'essai, {{charge}}, se déplace à {{testSpeed}} dans le laboratoire, à {{distance}} du fil. {{frame}} {{note}}.",
+      "equationPattern": "La fraction déséquilibrée, {{fraction}}, multipliée par la charge mobile, {{mobile}}, donne la charge nette, {{net}}.",
       "controls": {
+        "frameSliderHelp": "Déplace l'observateur du référentiel du laboratoire à celui où la charge est au repos.",
         "driftSpeedHelp": "Vitesse des électrons au laboratoire. Elle fixe le courant.",
         "testSpeedHelp": "Vitesse de la charge d'essai au laboratoire, sur une échelle logarithmique allant de la dérive à un faisceau d'électrons.",
         "distanceHelp": "Distance entre la charge d'essai et l'axe du fil.",

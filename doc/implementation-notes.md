@@ -26,8 +26,8 @@ components but no state.
 
 - **The slider stores a fraction, not a speed.** The observer stays in the charge's frame when u
   changes, and the endpoints are exact: `boostVelocity(u, u)` is 0, so the magnetic force is too.
-  `FrameSliderNode` also rounds shift + arrow steps, which skip `constrainValue`, so that repeated
-  0.01 steps reach exactly 0 and 1.
+  Every slider also rounds shift + arrow steps, which skip `constrainValue`, so that repeated fine
+  steps reach the ends exactly. A row speed of 1e-17 would otherwise still count as a current.
 - **Net charge is transformed, never summed.** An imbalance of 10⁻²⁵ vanishes in double precision if
   the two species are added. `boostSource` works from the current instead.
 - **The run's clock is proper time.** Pausing and moving the frame slider shows the same event to a
@@ -42,6 +42,10 @@ components but no state.
   forces span many decades, so each setup is normalized and the readouts carry the size.
 - **Arrows describe the instant of release.** They stay at the release point during a run, because the
   magnetic force is exactly zero in the charge's frame only at that instant.
+- **The trail is drawn over the force arrows.** In the charge's frame it runs along the total-force
+  arrow, so it is outlined in the background colour.
+- **The observer cannot move while the prediction prompt is open.** The question and its feedback are
+  true only in the charge's frame.
 - **The graph's axes follow the setup, not the observer.** Both clocks share one time axis, so the
   curve visibly stays put on the charge's clock and changes on the observer's.
 
@@ -56,6 +60,10 @@ Values are strings with Unicode superscripts so that one string can be both spok
   after each move and the screen summary contains it, so the two always agree.
 - While a prediction is pending that sentence is replaced, so it does not give the answer away.
 - Opening the prompt hides the button that had focus, so focus moves to the first choice.
+  Closing it returns focus to that button and speaks the frame description.
+- Readout rows, velocity labels and the Real Wire equation are also paragraphs, built from the values
+  they draw. Readouts that would give the answer away are spoken as hidden while it is pending.
+- The end of a run is announced from `runFractionProperty`, so stepping to the end counts too.
 - Electric arrows are solid; magnetic arrows are hollow and dashed.
 
 ## Testing
@@ -65,6 +73,8 @@ Values are strings with Unicode superscripts so that one string can be both spok
 - `tests/trajectory.test.ts` checks conserved quantities and compares the path with an independent
   integration in the charge's frame.
 - `tests/RealWireModel.test.ts` checks the copper table, including the values double precision could lose.
+- `tests/browser/` (`npm run test:browser`) checks keyboard focus, announcements and the text a screen
+  reader gets.
 - Nothing is created at runtime and views are never disposed, so the memory-leak suite covers `TimeModel`
   and checks that using the screen models adds no listeners.
 

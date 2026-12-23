@@ -33,6 +33,8 @@ import {
 import type { TwoFramesModel } from "../model/TwoFramesModel.js";
 import { eventAt } from "../model/trajectory.js";
 import { forceScale, scaleBarForce } from "./forceScale.js";
+import { settleBeta } from "./settleBeta.js";
+import { createOwnSpacingProperty } from "./TwoFramesReadouts.js";
 
 const WIDTH = (VIEW.X_MAX - VIEW.X_MIN) * VIEW.PX_PER_M;
 const RELEASE_X = -VIEW.X_MIN * VIEW.PX_PER_M;
@@ -71,18 +73,15 @@ export class WireViewNode extends Node {
 
     // ── Own-frame spacing, for comparison ──────────────────────────────────────
     const ownRow = new ChargeRowNode(1, WIDTH, true);
-    const ownLabel = new Text(
-      new PatternStringProperty(strings.ownSpacingPatternStringProperty, {
-        spacing: new PatternStringProperty(units.centimetresPatternStringProperty, {
-          value: new DerivedProperty([model.ownSpacingProperty], (spacing) => formatFixed(100 * spacing, 2)),
-        }),
-      }),
-      {
-        font: FONTS.READOUT,
-        fill: RelativisticMagnetismColors.secondaryTextColorProperty,
-        maxWidth: VIEW.OWN_SPACING_LABEL_MAX_WIDTH,
-      },
-    );
+    const ownSpacingTextProperty = new PatternStringProperty(strings.ownSpacingPatternStringProperty, {
+      spacing: createOwnSpacingProperty(model),
+    });
+    const ownLabel = new Text(ownSpacingTextProperty, {
+      font: FONTS.READOUT,
+      fill: RelativisticMagnetismColors.secondaryTextColorProperty,
+      maxWidth: VIEW.OWN_SPACING_LABEL_MAX_WIDTH,
+      accessibleParagraph: ownSpacingTextProperty,
+    });
     model.ownSpacingProperty.link((spacing) => ownRow.setCharges(spacing * VIEW.PX_PER_M, RELEASE_X));
     ownRow.y = VIEW.WIRE_Y + VIEW.OWN_SPACING_Y;
     const ownSpacing = new Node({ children: [ownRow], visibleProperty: model.showOwnSpacingProperty });
@@ -117,11 +116,21 @@ export class WireViewNode extends Node {
     const ruler = new Path(rulerShape, { stroke: RelativisticMagnetismColors.chartAxisColorProperty });
 
     // ── Trail: the charge's path, with a dot per equal interval of proper time ─
+    // In the charge's frame it runs along the total-force arrow, so it is drawn over the
+    // arrow, with an outline in the background colour.
+    const trailOutline = new Path(null, {
+      stroke: RelativisticMagnetismColors.backgroundColorProperty,
+      lineWidth: VIEW.TRAIL_LINE_WIDTH + 2 * VIEW.TRAIL_OUTLINE_WIDTH,
+    });
     const trailPath = new Path(null, {
       stroke: RelativisticMagnetismColors.trailColorProperty,
       lineWidth: VIEW.TRAIL_LINE_WIDTH,
     });
-    const trailDots = new Path(null, { fill: RelativisticMagnetismColors.trailColorProperty });
+    const trailDots = new Path(null, {
+      fill: RelativisticMagnetismColors.trailColorProperty,
+      stroke: RelativisticMagnetismColors.backgroundColorProperty,
+      lineWidth: VIEW.TRAIL_OUTLINE_WIDTH,
+    });
     const releaseMark = new Circle(TEST_CHARGE.RADIUS, {
       stroke: RelativisticMagnetismColors.secondaryTextColorProperty,
       lineWidth: TEST_CHARGE.GHOST_LINE_WIDTH,
@@ -148,6 +157,7 @@ export class WireViewNode extends Node {
           const [x, y] = [toViewX(event.x), toViewY(event.y)];
           dots.moveTo(x + VIEW.TRAIL_DOT_RADIUS, y).circle(x, y, VIEW.TRAIL_DOT_RADIUS);
         }
+        trailOutline.shape = path;
         trailPath.shape = path;
         trailDots.shape = dots;
         releaseMark.visible = fraction > 0;
@@ -172,15 +182,18 @@ export class WireViewNode extends Node {
     });
     const forceArrows = new ForceArrowsNode();
     forceArrows.visibleProperty = shownProperty;
-    const atRelease = new Node({ x: RELEASE_X, children: [velocityArrow, forceArrows] });
+    velocityArrow.x = RELEASE_X;
+    forceArrows.x = RELEASE_X;
 
     const scaleProperty = new DerivedProperty(
       [model.trajectoryProperty, model.distanceCmProperty, model.releaseStateProperty],
       (_trajectory, distanceCm, state) => forceScale(state.largestForce, distanceCm / 100),
     );
     model.distanceCmProperty.link((distanceCm) => {
-      atRelease.y = toViewY(distanceCm / 100);
-      releaseMark.y = atRelease.y;
+      const y = toViewY(distanceCm / 100);
+      velocityArrow.y = y;
+      forceArrows.y = y;
+      releaseMark.y = y;
     });
     Multilink.multilink([model.releaseStateProperty, scaleProperty], (state, scale) => {
       forceArrows.setForces(state.forces.electric * scale, state.forces.magnetic * scale);
@@ -232,9 +245,13 @@ export class WireViewNode extends Node {
       new PatternStringProperty(units.speedOfLightPatternStringProperty, {
         value: new DerivedProperty([velocityProperty], (beta) => formatFixed(Math.abs(beta), 2)),
       });
-    const positiveBetaProperty = new DerivedProperty([model.releaseStateProperty], (state) => state.positiveRow.beta);
-    const negativeBetaProperty = new DerivedProperty([model.releaseStateProperty], (state) => state.negativeRow.beta);
-    const testBetaProperty = new DerivedProperty([model.releaseStateProperty], (state) => state.testBeta);
+    const positiveBetaProperty = new DerivedProperty([model.releaseStateProperty], (state) =>
+      settleBeta(state.positiveRow.beta),
+    );
+    const negativeBetaProperty = new DerivedProperty([model.releaseStateProperty], (state) =>
+      settleBeta(state.negativeRow.beta),
+    );
+    const testBetaProperty = new DerivedProperty([model.releaseStateProperty], (state) => settleBeta(state.testBeta));
     const velocities = new HBox({
       spacing: VIEW.ROW_LABELS_SPACING,
       left: 0,
@@ -273,7 +290,19 @@ export class WireViewNode extends Node {
     this.children = [
       new Node({
         clipArea: Shape.rectangle(0, -VIEW.CLIP_ABOVE, WIDTH, VIEW.CLIP_ABOVE + VIEW.HEIGHT),
-        children: [wire, rows, ownSpacing, ruler, trailPath, trailDots, releaseMark, atRelease, testCharge],
+        children: [
+          wire,
+          rows,
+          ownSpacing,
+          ruler,
+          releaseMark,
+          forceArrows,
+          trailOutline,
+          trailPath,
+          trailDots,
+          velocityArrow,
+          testCharge,
+        ],
       }),
       rulerLabels,
       rulerTitle,

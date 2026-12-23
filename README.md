@@ -46,6 +46,7 @@ npm start        # dev server → http://localhost:5173
 | `npm run test:fuzz -- 90` | Same fuzz for 90 seconds (`--duration 90` or `FUZZ_DURATION=90` also work) |
 | `npm run test:fuzz:quick` | Shorter fuzz smoke (10s) |
 | `npm run test:fuzz:long` | Longer fuzz smoke (300s) |
+| `npm run test:browser` | Run the sim's Playwright specs in `tests/browser/` |
 | `npm run test:soak` | By-hand leak soaks: headless, then browser |
 | `npm run test:soak:headless` | Headless soak only (`tests/soak/headless.soak.ts`) |
 | `npm run test:soak:browser` | Browser soak only (`tests/soak/browser.spec.ts`) |

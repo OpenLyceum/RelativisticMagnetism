@@ -5,23 +5,23 @@ import { PHYSICS } from "../src/RelativisticMagnetismConstants.js";
 import { MOBILE_CHARGE_PER_METRE, ownSpacingExcess } from "../src/real-wire/model/copper.js";
 import { RealWireModel } from "../src/real-wire/model/RealWireModel.js";
 
-const ratio = (value: number, expected: number): void => expect(value / expected).toBeCloseTo(1, 1);
+const ratio = (value: number, expected: number): void => expect(value / expected).toBeCloseTo(1, 3);
 
 describe("copper", () => {
   it("holds 1.36 × 10⁴ C of mobile charge per metre", () => {
     expect(MOBILE_CHARGE_PER_METRE / 1e4).toBeCloseTo(1.36, 2);
-    ratio(ownSpacingExcess(1e-4), 5.6e-26);
+    ratio(ownSpacingExcess(1e-4), 5.563e-26);
   });
 });
 
 describe("RealWireModel", () => {
-  it("reproduces the table in doc/model.md", () => {
+  it("reproduces the table in doc/model.md, to one more digit", () => {
     const weight = PHYSICS.ELECTRON_MASS * PHYSICS.G;
     const rows = [
-      { log: -4, imbalance: 1.11e-25, perMetre: 0.00945, force: 4.36e-28, weights: 48.8 },
-      { log: 3, imbalance: 1.11e-18, perMetre: 9.45e4, force: 4.36e-21, weights: 4.88e8 },
-      { log: 6, imbalance: 1.11e-15, perMetre: 9.45e7, force: 4.36e-18, weights: 4.88e11 },
-      { log: 8, imbalance: 1.18e-13, perMetre: 1.0e10, force: 4.36e-16, weights: 4.88e13 },
+      { log: -4, imbalance: 1.1127e-25, perMetre: 0.0094478, force: 4.3593e-28, weights: 48.799 },
+      { log: 3, imbalance: 1.1127e-18, perMetre: 9.4478e4, force: 4.3593e-21, weights: 4.8799e8 },
+      { log: 6, imbalance: 1.1127e-15, perMetre: 9.4478e7, force: 4.3593e-18, weights: 4.8799e11 },
+      { log: 8, imbalance: 1.1802e-13, perMetre: 1.0022e10, force: 4.3593e-16, weights: 4.8799e13 },
     ];
     for (const row of rows) {
       const model = new RealWireModel();

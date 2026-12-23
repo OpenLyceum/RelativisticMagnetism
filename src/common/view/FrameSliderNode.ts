@@ -22,14 +22,21 @@ const toWholeStep = (value: number): number =>
 
 export class FrameSliderNode extends VBox {
   /**
-   * @param speedTextProperty - the full "Observer's speed w = …" line
-   * @param descriptionProperty - what this observer measures, spoken after each move
+   * @param config.speedTextProperty - the full "Observer's speed w = …" line
+   * @param config.descriptionProperty - what this observer measures, spoken after each move
+   * @param config.enabledProperty - omit if the observer can always move
    */
   public constructor(
     frame: FrameModel,
-    speedTextProperty: TReadOnlyProperty<string>,
-    descriptionProperty: TReadOnlyProperty<string>,
+    config: {
+      speedTextProperty: TReadOnlyProperty<string>;
+      descriptionProperty: TReadOnlyProperty<string>;
+      chargeFrameLabelProperty: TReadOnlyProperty<string>;
+      accessibleHelpText: TReadOnlyProperty<string>;
+      enabledProperty?: TReadOnlyProperty<boolean>;
+    },
   ) {
+    const { speedTextProperty, descriptionProperty } = config;
     const strings = StringManager.getInstance().getCommonStrings();
     const a11y = StringManager.getInstance().getA11yStrings().common;
 
@@ -53,7 +60,8 @@ export class FrameSliderNode extends VBox {
       shiftKeyboardStep: FRAME_SLIDER.SHIFT_STEP,
       pageKeyboardStep: FRAME_SLIDER.PAGE_STEP,
       accessibleName: a11y.frameSliderStringProperty,
-      accessibleHelpText: a11y.frameSliderHelpStringProperty,
+      accessibleHelpText: config.accessibleHelpText,
+      ...(config.enabledProperty ? { enabledProperty: config.enabledProperty } : {}),
       pdomCreateAriaValueText: () => speedTextProperty.value,
       pdomDependencies: [speedTextProperty],
       pdomCreateContextResponseAlert: () => descriptionProperty.value,
@@ -71,7 +79,7 @@ export class FrameSliderNode extends VBox {
         }),
         new HBox({
           spacing: FRAME_SLIDER.LABEL_SPACING,
-          children: [endLabel(strings.labFrameStringProperty), slider, endLabel(strings.chargeFrameStringProperty)],
+          children: [endLabel(strings.labFrameStringProperty), slider, endLabel(config.chargeFrameLabelProperty)],
         }),
       ],
     });

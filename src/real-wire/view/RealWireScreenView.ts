@@ -68,13 +68,14 @@ export class RealWireScreenView extends ScreenView {
     wireNode.x = left;
     wireNode.y = bounds.minY + VIEW.TOP;
 
-    const frameSlider = new FrameSliderNode(
-      model.frame,
-      new PatternStringProperty(common.observerSpeedPatternStringProperty, {
+    const frameSlider = new FrameSliderNode(model.frame, {
+      speedTextProperty: new PatternStringProperty(common.observerSpeedPatternStringProperty, {
         speed: createObserverSpeedProperty(model),
       }),
-      createRealWireDescriptionProperty(model),
-    );
+      descriptionProperty: createRealWireDescriptionProperty(model),
+      chargeFrameLabelProperty: strings.chargeFrameStringProperty,
+      accessibleHelpText: a11y.frameSliderHelpStringProperty,
+    });
     frameSlider.boundsProperty.link(() => {
       frameSlider.centerX = left + playAreaWidth / 2;
       frameSlider.top = bounds.minY + VIEW.TOP + VIEW.HEIGHT + VIEW.SLIDER_TOP_GAP;
@@ -180,6 +181,9 @@ export class RealWireScreenView extends ScreenView {
       new Node({
         pdomOrder: [
           frameSlider,
+          wireNode,
+          equation,
+          readoutPanel,
           driftControl,
           testSpeedSlider,
           distanceControl,

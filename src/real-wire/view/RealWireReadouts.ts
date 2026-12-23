@@ -8,7 +8,7 @@
 import { BooleanProperty, DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { StringUtils } from "scenerystack/phetcommon";
 import type { Node } from "scenerystack/scenery";
-import { createColumnPanel, createReadoutRow, createSectionHeader } from "../../common/view/controlHelpers.js";
+import { createColumnPanel, createDescribedReadoutRow, createSectionHeader } from "../../common/view/controlHelpers.js";
 import { createFrameDescriptionProperty } from "../../common/view/createFrameDescriptionProperty.js";
 import { formatPowerOfTen, formatScientific } from "../../common/view/format.js";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -88,47 +88,47 @@ export const createRealWireReadoutPanel = (model: RealWireModel): Node => {
       StringUtils.fillIn(pattern, { value: formatScientific(select(state), 2) }),
     );
 
-  return createColumnPanel(
+  const panel = createColumnPanel(
     [
-      createSectionHeader(common.readoutsHeadingStringProperty),
-      createReadoutRow(
+      createSectionHeader(strings.readoutsHeadingStringProperty),
+      createDescribedReadoutRow(
         strings.currentStringProperty,
         new PatternStringProperty(units.amperesPatternStringProperty, {
           value: new DerivedProperty([model.currentProperty], (current) => formatScientific(current, 3)),
         }),
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         common.netDensityStringProperty,
         value(units.coulombsPerMetrePatternStringProperty, (state) => state.source.lambdaNet),
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         strings.netChargesStringProperty,
         value(units.chargesPerMetrePatternStringProperty, (state) => state.source.lambdaNet / PHYSICS.E),
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         common.electricFieldStringProperty,
         value(units.voltsPerMetrePatternStringProperty, (state) => state.fields.electric),
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         common.magneticFieldStringProperty,
         value(units.teslaPatternStringProperty, (state) => state.fields.magnetic),
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         common.electricForceStringProperty,
         value(units.newtonsPatternStringProperty, (state) => state.forces.electric),
         colors.electricForceColorProperty,
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         common.magneticForceStringProperty,
         value(units.newtonsPatternStringProperty, (state) => state.forces.magnetic),
         colors.magneticForceColorProperty,
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         common.totalForceStringProperty,
         value(units.newtonsPatternStringProperty, (state) => state.forces.total),
         colors.totalForceColorProperty,
       ),
-      createReadoutRow(
+      createDescribedReadoutRow(
         strings.weightRatioStringProperty,
         new DerivedProperty([model.wireStateProperty], (state) =>
           formatScientific(Math.abs(state.forces.total) / ELECTRON_WEIGHT, 2),
@@ -137,4 +137,6 @@ export const createRealWireReadoutPanel = (model: RealWireModel): Node => {
     ],
     CONTROLS.READOUT_SPACING,
   );
+  panel.accessibleHeading = strings.readoutsHeadingStringProperty;
+  return panel;
 };

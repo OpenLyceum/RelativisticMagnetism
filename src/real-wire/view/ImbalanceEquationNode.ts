@@ -21,6 +21,7 @@ import type { RealWireModel } from "../model/RealWireModel.js";
 export class ImbalanceEquationNode extends RelativisticMagnetismPanel {
   public constructor(model: RealWireModel, width: number) {
     const strings = StringManager.getInstance().getRealWireStrings();
+    const a11y = StringManager.getInstance().getRealWireA11yStrings();
     const units = StringManager.getInstance().getUnitStrings();
     const contentWidth = width - 2 * CONTROLS.PANEL_X_MARGIN;
 
@@ -42,11 +43,21 @@ export class ImbalanceEquationNode extends RelativisticMagnetismPanel {
       });
     const operator = (symbol: string, fill: TPaint = RelativisticMagnetismColors.textColorProperty): Node =>
       new Text(symbol, { font: FONTS.EQUATION_VALUE, fill });
-    const inCoulombsPerMetre = (valueProperty: TReadOnlyProperty<number>) =>
-      new DerivedProperty([valueProperty, units.coulombsPerMetrePatternStringProperty], (value, pattern) =>
-        StringUtils.fillIn(pattern, { value: formatScientific(value, 2) }),
-      );
-    const netDensityProperty = new DerivedProperty([model.wireStateProperty], (state) => state.source.lambdaNet);
+    const fractionProperty = new DerivedProperty([model.wireStateProperty], (state) =>
+      formatScientific(state.imbalance, 2),
+    );
+    const mobileProperty = new DerivedProperty([units.coulombsPerMetrePatternStringProperty], (pattern) =>
+      StringUtils.fillIn(pattern, { value: formatScientific(MOBILE_CHARGE_PER_METRE, 3) }),
+    );
+    const netProperty = new DerivedProperty(
+      [model.wireStateProperty, units.coulombsPerMetrePatternStringProperty],
+      (state, pattern) => StringUtils.fillIn(pattern, { value: formatScientific(state.source.lambdaNet, 2) }),
+    );
+    const ownSpacingProperty = new PatternStringProperty(strings.ownSpacingPatternStringProperty, {
+      fraction: new DerivedProperty([model.driftMmPerSProperty], (drift) =>
+        formatScientific(ownSpacingExcess(drift / 1000), 2),
+      ),
+    });
 
     super(
       new VBox({
@@ -60,39 +71,31 @@ export class ImbalanceEquationNode extends RelativisticMagnetismPanel {
           }),
           new HBox({
             align: "top",
+            accessibleParagraph: new PatternStringProperty(a11y.equationPatternStringProperty, {
+              fraction: fractionProperty,
+              mobile: mobileProperty,
+              net: netProperty,
+            }),
             spacing: VIEW.EQUATION_SPACING,
             children: [
-              term(
-                strings.fractionTermStringProperty,
-                new DerivedProperty([model.wireStateProperty], (state) => formatScientific(state.imbalance, 2)),
-              ),
+              term(strings.fractionTermStringProperty, fractionProperty),
               operator("×"),
-              term(
-                strings.mobileTermStringProperty,
-                new DerivedProperty([units.coulombsPerMetrePatternStringProperty], (pattern) =>
-                  StringUtils.fillIn(pattern, { value: formatScientific(MOBILE_CHARGE_PER_METRE, 3) }),
-                ),
-              ),
+              term(strings.mobileTermStringProperty, mobileProperty),
               operator("="),
-              term(strings.netTermStringProperty, inCoulombsPerMetre(netDensityProperty)),
+              term(strings.netTermStringProperty, netProperty),
             ],
           }),
-          new ReadoutText(
-            new PatternStringProperty(strings.ownSpacingPatternStringProperty, {
-              fraction: new DerivedProperty([model.driftMmPerSProperty], (drift) =>
-                formatScientific(ownSpacingExcess(drift / 1000), 2),
-              ),
-            }),
-            {
-              font: FONTS.READOUT,
-              fill: RelativisticMagnetismColors.textColorProperty,
-              lineWrap: contentWidth,
-            },
-          ),
+          new ReadoutText(ownSpacingProperty, {
+            accessibleParagraph: ownSpacingProperty,
+            font: FONTS.READOUT,
+            fill: RelativisticMagnetismColors.textColorProperty,
+            lineWrap: contentWidth,
+          }),
         ],
       }),
       {
         isDisposable: false,
+        accessibleHeading: strings.equationHeadingStringProperty,
         align: "left",
         xMargin: CONTROLS.PANEL_X_MARGIN,
         yMargin: CONTROLS.PANEL_Y_MARGIN,

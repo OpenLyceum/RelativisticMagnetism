@@ -5,11 +5,12 @@
  * from the RelativisticDynamics sim's helpers of the same name.
  */
 
-import type { PhetioProperty, TReadOnlyProperty } from "scenerystack/axon";
-import { Dimension2, type Range, roundSymmetric } from "scenerystack/dot";
+import { PatternStringProperty, type PhetioProperty, type TReadOnlyProperty } from "scenerystack/axon";
+import { Dimension2, type Range, roundToInterval } from "scenerystack/dot";
 import { HBox, Node, RichText, Text, type TPaint, VBox } from "scenerystack/scenery";
 import { type LayoutFunction, NumberControl } from "scenerystack/scenery-phet";
 import { AquaRadioButtonGroup, Checkbox, HSlider, RectangularPushButton } from "scenerystack/sun";
+import { StringManager } from "../../i18n/StringManager.js";
 import RelativisticMagnetismColors from "../../RelativisticMagnetismColors.js";
 import { CONTROL_WIDTH, CONTROLS, FONTS } from "../../RelativisticMagnetismConstants.js";
 import {
@@ -24,6 +25,15 @@ import { ReadoutText } from "./ReadoutText.js";
 type StringSource = TReadOnlyProperty<string>;
 
 const THUMB_SIZE = new Dimension2(CONTROLS.THUMB_WIDTH, CONTROLS.THUMB_HEIGHT);
+
+/**
+ * Sliders skip constrainValue for shift + arrow, so rounding error builds up over repeated steps
+ * and a value can stop a hair short of 0. Used as pdomMapValue, this keeps every step on the grid.
+ */
+const toWholeSteps =
+  (step: number) =>
+  (value: number): number =>
+    roundToInterval(value, step);
 
 /** Title at the left edge, < value > at the right edge, slider centred below. */
 const layOutNumberControl: LayoutFunction = (title, numberDisplay, slider, decrementButton, incrementButton) =>
@@ -81,6 +91,7 @@ export const createNumberControl = (
       trackSize: new Dimension2(CONTROLS.SLIDER_TRACK_WIDTH, CONTROLS.TRACK_HEIGHT),
       thumbSize: THUMB_SIZE,
       thumbFill: RelativisticMagnetismColors.accentColorProperty,
+      pdomMapValue: toWholeSteps(config.delta),
     },
     accessibleName: config.titleProperty,
     accessibleHelpText: config.accessibleHelpText,
@@ -110,7 +121,8 @@ export const createLabeledSlider = (
     thumbFill: RelativisticMagnetismColors.accentColorProperty,
     majorTickLength: CONTROLS.THUMB_HEIGHT / 2 + 2,
     majorTickStroke: RelativisticMagnetismColors.chartAxisColorProperty,
-    constrainValue: (value) => range.constrainValue(roundSymmetric(value / config.fineStep) * config.fineStep),
+    constrainValue: (value) => range.constrainValue(roundToInterval(value, config.fineStep)),
+    pdomMapValue: toWholeSteps(config.fineStep),
     keyboardStep: config.keyboardStep,
     shiftKeyboardStep: config.fineStep,
     pageKeyboardStep: config.pageStep,
@@ -225,7 +237,7 @@ export const createRadioButtonGroup = <T>(
  * A "label ......... value" row. The value's right edge is pinned to the row
  * width, so a column of rows lines up whatever each value's length.
  */
-export const createReadoutRow = (
+const createReadoutRow = (
   labelProperty: StringSource,
   valueProperty: TReadOnlyProperty<string>,
   valueFill: TPaint = RelativisticMagnetismColors.textColorProperty,
@@ -250,6 +262,24 @@ export const createReadoutRow = (
   label.boundsProperty.lazyLink(place);
   value.boundsProperty.lazyLink(place);
   place();
+  return row;
+};
+
+/**
+ * A readout row that a screen reader can also read, as "label: value".
+ * @param spokenValueProperty - what to say when it differs from what is drawn
+ */
+export const createDescribedReadoutRow = (
+  labelProperty: StringSource,
+  valueProperty: StringSource,
+  valueFill?: TPaint,
+  spokenValueProperty: StringSource = valueProperty,
+): Node => {
+  const row = createReadoutRow(labelProperty, valueProperty, valueFill);
+  row.accessibleParagraph = new PatternStringProperty(
+    StringManager.getInstance().getA11yStrings().common.readoutPatternStringProperty,
+    { label: labelProperty, value: spokenValueProperty },
+  );
   return row;
 };
 

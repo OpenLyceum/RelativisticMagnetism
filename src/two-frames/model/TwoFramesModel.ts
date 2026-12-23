@@ -92,6 +92,12 @@ export class TwoFramesModel implements TModel {
   /** True while a prediction is pending: the view must not give the answer away. */
   public readonly answerHiddenProperty: TReadOnlyProperty<boolean>;
 
+  /**
+   * False while the prediction prompt is open. Its question and feedback are true only in the
+   * charge's frame, so the observer must stay there until it closes.
+   */
+  public readonly canMoveObserverProperty: TReadOnlyProperty<boolean>;
+
   /** With no current there is no force, and nothing to predict. */
   public readonly hasForceProperty: TReadOnlyProperty<boolean>;
 
@@ -112,6 +118,7 @@ export class TwoFramesModel implements TModel {
       [this.predictionOpenProperty, this.predictionChoiceProperty],
       (isOpen, choice) => isOpen && choice === null,
     );
+    this.canMoveObserverProperty = DerivedProperty.not(this.predictionOpenProperty);
     this.hasForceProperty = new DerivedProperty([this.rowBetaProperty], (rowBeta) => rowBeta > 0);
     this.ownSpacingProperty = new DerivedProperty(
       [this.rowBetaProperty],

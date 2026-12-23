@@ -1,12 +1,14 @@
 /**
  * VelocityLabelNode.ts
  *
- * "Positive row: 0.50c →": a named velocity with an arrow for its direction only.
+ * "Positive row: 0.50c →": a named velocity with an arrow for its direction only. Screen
+ * readers get the direction in words.
  */
 
-import type { TReadOnlyProperty } from "scenerystack/axon";
+import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { HBox, type TPaint } from "scenerystack/scenery";
 import { ArrowNode } from "scenerystack/scenery-phet";
+import { StringManager } from "../../i18n/StringManager.js";
 import RelativisticMagnetismColors from "../../RelativisticMagnetismColors.js";
 import { FONTS, VELOCITY_ARROW } from "../../RelativisticMagnetismConstants.js";
 import { ReadoutText } from "./ReadoutText.js";
@@ -36,8 +38,16 @@ export class VelocityLabelNode extends HBox {
         arrow.setTailAndTip(-tip / 2, 0, tip / 2, 0);
       }
     });
+    const a11y = StringManager.getInstance().getA11yStrings().common;
     super({
       isDisposable: false,
+      accessibleParagraph: new PatternStringProperty(a11y.velocityPatternStringProperty, {
+        velocity: textProperty,
+        direction: new DerivedProperty(
+          [directionProperty, a11y.toTheRightStringProperty, a11y.toTheLeftStringProperty, a11y.atRestStringProperty],
+          (direction, right, left, atRest) => (direction === 0 ? atRest : direction > 0 ? right : left),
+        ),
+      }),
       spacing: VELOCITY_ARROW.HEAD_WIDTH / 2,
       children: [
         new ReadoutText(textProperty, {

@@ -6,12 +6,10 @@
   },
   "common": {
     "labFrame": "Lab frame",
-    "chargeFrame": "Charge's frame<br>(at release)",
     "observerSpeedPattern": "Observer's speed w = {{speed}}",
     "testCharge": "Test charge q",
     "positron": "+e (positron)",
     "electron": "−e (electron)",
-    "readoutsHeading": "In this frame, at release",
     "netDensity": "Net charge λ<sub>net</sub>",
     "electricField": "Electric field E",
     "magneticField": "Magnetic field B",
@@ -39,6 +37,8 @@
     "nanosecondsPattern": "{{value}} ns"
   },
   "twoFrames": {
+    "chargeFrame": "Charge's frame<br>(at release)",
+    "readoutsHeading": "In this frame, at release",
     "rowSpeed": "Row speed v",
     "testSpeed": "Charge speed u",
     "showOwnSpacing": "Show own-frame spacing",
@@ -74,6 +74,8 @@
     "hiddenValue": "?"
   },
   "realWire": {
+    "chargeFrame": "Charge's frame",
+    "readoutsHeading": "In this frame",
     "driftSpeed": "Drift speed",
     "testSpeed": "Charge speed u",
     "driftLandmark": "drift",
@@ -99,7 +101,6 @@
   "a11y": {
     "common": {
       "frameSlider": "Observer's frame",
-      "frameSliderHelp": "Moves the observer from the lab frame to the frame where the charge is at rest when released.",
       "testChargeHelp": "Choose a positive or a negative test charge.",
       "resetAllHelp": "Returns the screen to its starting state.",
       "resetAllResponse": "Everything reset. Lab frame.",
@@ -109,7 +110,13 @@
       "betweenPattern": "Observer moving at {{speed}}. Net charge {{netCharge}}. Electric force {{electric}} and magnetic force {{magnetic}}, together {{total}} {{direction}}.",
       "chargePattern": "Charge's frame. The charge is at rest. Net charge {{netCharge}}. The force is entirely electric, {{total}} {{direction}}.",
       "noForce": "There is no current, so there is no force in any frame.",
-      "answerHidden": "A prediction is waiting for your answer. The net charge and the electric force are hidden until you choose."
+      "answerHidden": "A prediction is waiting for your answer. The net charge and the electric force are hidden until you choose.",
+      "readoutPattern": "{{label}}: {{value}}",
+      "hiddenValue": "hidden until you answer",
+      "velocityPattern": "{{velocity}}, {{direction}}",
+      "toTheRight": "to the right",
+      "toTheLeft": "to the left",
+      "atRest": "at rest"
     },
     "twoFrames": {
       "screenSummary": {
@@ -117,8 +124,10 @@
         "controlArea": "Controls set the observer's frame, the speeds, the distance and the sign of the charge. Buttons release the charge and ask for a prediction.",
         "interactionHint": "Move the frame slider from the lab frame to the charge's frame and follow the forces."
       },
-      "currentDetailsPattern": "The rows move at {{rowSpeed}} in the lab, and the test charge at {{testSpeed}}, {{distance}} from the wire. {{frame}}",
+      "currentDetailsPattern": "The rows move at {{rowSpeed}} in the lab. The test charge, {{charge}}, is released at {{testSpeed}}, {{distance}} from the wire. {{frame}} {{run}}",
+      "currentDistancePattern": "The charge is now {{distance}} from the wire.",
       "controls": {
+        "frameSliderHelp": "Moves the observer from the lab frame to the frame where the charge is at rest when released.",
         "rowSpeedHelp": "Lab speed of each row. The positive row moves right and the negative row moves left.",
         "testSpeedHelp": "Lab speed of the test charge when it is released.",
         "distanceHelp": "Distance of the test charge from the wire when it is released.",
@@ -126,12 +135,12 @@
         "restart": "Return to release",
         "restartHelp": "Puts the charge back where it was released.",
         "graphClockHelp": "Choose the clock used on the graph's horizontal axis.",
-        "predictHelp": "Moves to the charge's frame, hides the net charge and the electric force, and asks what acts on the charge.",
+        "predictHelp": "Moves to the charge's frame, hides the net charge and the electric force, and asks what acts on the charge. The observer stays in that frame until you close the question.",
         "predictionChoices": "Your prediction",
         "closeHelp": "Closes the question and shows everything again."
       },
       "responses": {
-        "ownSpacingShown": "Own-frame spacing shown.",
+        "ownSpacingShownPattern": "Own-frame spacing shown: {{spacing}}.",
         "ownSpacingHidden": "Own-frame spacing hidden.",
         "restarted": "Charge back at the point of release.",
         "runFinishedPattern": "Run finished. The charge is {{distance}} from the wire after {{time}} of its own time, for every observer."
@@ -143,8 +152,10 @@
         "controlArea": "Controls set the observer's frame, the drift speed, the charge's speed, distance and sign, and how much the drawing exaggerates the spacing.",
         "interactionHint": "Go to the charge's frame and compare how neutral the wire looks with the force on the charge. Then raise the charge's speed."
       },
-      "currentDetailsPattern": "Electrons drift at {{driftSpeed}}, a current of {{current}}. The test charge moves at {{testSpeed}} in the lab, {{distance}} from the wire. {{frame}} {{note}}.",
+      "currentDetailsPattern": "Electrons drift at {{driftSpeed}}, a current of {{current}}. The test charge, {{charge}}, moves at {{testSpeed}} in the lab, {{distance}} from the wire. {{frame}} {{note}}.",
+      "equationPattern": "The fraction out of balance, {{fraction}}, times the mobile charge, {{mobile}}, equals the net charge, {{net}}.",
       "controls": {
+        "frameSliderHelp": "Moves the observer from the lab frame to the frame where the charge is at rest.",
         "driftSpeedHelp": "Speed of the electrons in the lab. It sets the current.",
         "testSpeedHelp": "Lab speed of the test charge, on a logarithmic scale from electron drift to an electron beam.",
         "distanceHelp": "Distance of the test charge from the wire's axis.",

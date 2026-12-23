@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { RUN } from "../src/RelativisticMagnetismConstants.js";
 import { TwoFramesModel } from "../src/two-frames/model/TwoFramesModel.js";
+import { settleBeta } from "../src/two-frames/view/settleBeta.js";
 
 describe("TwoFramesModel", () => {
   it("stays in the charge's frame when u changes", () => {
@@ -56,6 +57,42 @@ describe("TwoFramesModel", () => {
     model.openPrediction();
     model.rowBetaProperty.value = 0;
     expect(model.predictionOpenProperty.value).toBe(false);
+  });
+
+  it("keeps the observer in the charge's frame for as long as the prompt is open", () => {
+    const model = new TwoFramesModel();
+    expect(model.canMoveObserverProperty.value).toBe(true);
+    model.openPrediction();
+    expect(model.canMoveObserverProperty.value).toBe(false);
+    // The feedback is about the same frame as the question.
+    model.predictionChoiceProperty.value = "netCharge";
+    expect(model.canMoveObserverProperty.value).toBe(false);
+    model.testBetaProperty.value = 0.3;
+    expect(model.releaseStateProperty.value.testBeta).toBe(0);
+    model.closePrediction();
+    expect(model.canMoveObserverProperty.value).toBe(true);
+  });
+
+  it("shows the positive row at rest for an observer who rides with it", () => {
+    const model = new TwoFramesModel();
+    model.rowBetaProperty.value = 0.42;
+    model.testBetaProperty.value = 0.6;
+    model.frame.fractionProperty.value = 70 * 0.01; // what the slider stores for 70 %
+    expect(model.releaseStateProperty.value.positiveRow.beta).not.toBe(0);
+    expect(settleBeta(model.releaseStateProperty.value.positiveRow.beta)).toBe(0);
+    model.frame.fractionProperty.value = 0.69;
+    expect(settleBeta(model.releaseStateProperty.value.positiveRow.beta)).toBeGreaterThan(0);
+  });
+
+  it("reset stops a run and returns to the lab", () => {
+    const model = new TwoFramesModel();
+    model.frame.fractionProperty.value = 0.4;
+    model.timer.isPlayingProperty.value = true;
+    model.step(1);
+    model.reset();
+    expect(model.timer.isPlayingProperty.value).toBe(false);
+    expect(model.runFractionProperty.value).toBe(0);
+    expect(model.frame.fractionProperty.value).toBe(0);
   });
 
   it("reset restores the defaults", () => {

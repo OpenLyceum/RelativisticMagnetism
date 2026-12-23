@@ -6,12 +6,10 @@
   },
   "common": {
     "labFrame": "Sistema del laboratorio",
-    "chargeFrame": "Sistema de la carga<br>(al soltarla)",
     "observerSpeedPattern": "Velocidad del observador w = {{speed}}",
     "testCharge": "Carga de prueba q",
     "positron": "+e (positrón)",
     "electron": "−e (electrón)",
-    "readoutsHeading": "En este sistema, al soltarla",
     "netDensity": "Carga neta λ<sub>neta</sub>",
     "electricField": "Campo eléctrico E",
     "magneticField": "Campo magnético B",
@@ -39,6 +37,8 @@
     "nanosecondsPattern": "{{value}} ns"
   },
   "twoFrames": {
+    "chargeFrame": "Sistema de la carga<br>(al soltarla)",
+    "readoutsHeading": "En este sistema, al soltarla",
     "rowSpeed": "Rapidez de las filas v",
     "testSpeed": "Rapidez de la carga u",
     "showOwnSpacing": "Mostrar espaciado propio",
@@ -74,6 +74,8 @@
     "hiddenValue": "?"
   },
   "realWire": {
+    "chargeFrame": "Sistema de la carga",
+    "readoutsHeading": "En este sistema",
     "driftSpeed": "Rapidez de deriva",
     "testSpeed": "Rapidez de la carga u",
     "driftLandmark": "deriva",
@@ -99,7 +101,6 @@
   "a11y": {
     "common": {
       "frameSlider": "Sistema del observador",
-      "frameSliderHelp": "Mueve al observador del sistema del laboratorio al sistema donde la carga está en reposo al soltarla.",
       "testChargeHelp": "Elige una carga de prueba positiva o negativa.",
       "resetAllHelp": "Devuelve la pantalla a su estado inicial.",
       "resetAllResponse": "Todo restablecido. Sistema del laboratorio.",
@@ -109,7 +110,13 @@
       "betweenPattern": "Observador en movimiento a {{speed}}. Carga neta {{netCharge}}. Fuerza eléctrica {{electric}} y fuerza magnética {{magnetic}}, juntas {{total}} {{direction}}.",
       "chargePattern": "Sistema de la carga. La carga está en reposo. Carga neta {{netCharge}}. La fuerza es totalmente eléctrica, {{total}} {{direction}}.",
       "noForce": "No hay corriente, así que no hay fuerza en ningún sistema.",
-      "answerHidden": "Una predicción espera tu respuesta. La carga neta y la fuerza eléctrica están ocultas hasta que elijas."
+      "answerHidden": "Una predicción espera tu respuesta. La carga neta y la fuerza eléctrica están ocultas hasta que elijas.",
+      "readoutPattern": "{{label}}: {{value}}",
+      "hiddenValue": "valor oculto hasta que respondas",
+      "velocityPattern": "{{velocity}}, {{direction}}",
+      "toTheRight": "hacia la derecha",
+      "toTheLeft": "hacia la izquierda",
+      "atRest": "en reposo"
     },
     "twoFrames": {
       "screenSummary": {
@@ -117,8 +124,10 @@
         "controlArea": "Los controles ajustan el sistema del observador, las rapideces, la distancia y el signo de la carga. Los botones sueltan la carga y piden una predicción.",
         "interactionHint": "Mueve el control del sistema del laboratorio al de la carga y sigue las fuerzas."
       },
-      "currentDetailsPattern": "En el laboratorio, las filas se mueven a {{rowSpeed}} y la carga de prueba a {{testSpeed}}, a {{distance}} del cable. {{frame}}",
+      "currentDetailsPattern": "En el laboratorio, las filas se mueven a {{rowSpeed}}. La carga de prueba, {{charge}}, se suelta a {{testSpeed}}, a {{distance}} del cable. {{frame}} {{run}}",
+      "currentDistancePattern": "La carga está ahora a {{distance}} del cable.",
       "controls": {
+        "frameSliderHelp": "Mueve al observador del sistema del laboratorio al sistema donde la carga está en reposo al soltarla.",
         "rowSpeedHelp": "Rapidez de cada fila en el laboratorio. La fila positiva va a la derecha y la negativa a la izquierda.",
         "testSpeedHelp": "Rapidez de la carga de prueba en el laboratorio al soltarla.",
         "distanceHelp": "Distancia de la carga de prueba al cable al soltarla.",
@@ -126,12 +135,12 @@
         "restart": "Volver al inicio",
         "restartHelp": "Devuelve la carga al punto donde se soltó.",
         "graphClockHelp": "Elige el reloj usado en el eje horizontal de la gráfica.",
-        "predictHelp": "Pasa al sistema de la carga, oculta la carga neta y la fuerza eléctrica, y pregunta qué actúa sobre la carga.",
+        "predictHelp": "Pasa al sistema de la carga, oculta la carga neta y la fuerza eléctrica, y pregunta qué actúa sobre la carga. El observador permanece en ese sistema hasta que cierres la pregunta.",
         "predictionChoices": "Tu predicción",
         "closeHelp": "Cierra la pregunta y vuelve a mostrar todo."
       },
       "responses": {
-        "ownSpacingShown": "Espaciado propio visible.",
+        "ownSpacingShownPattern": "Espaciado propio visible: {{spacing}}.",
         "ownSpacingHidden": "Espaciado propio oculto.",
         "restarted": "Carga de vuelta en el punto de inicio.",
         "runFinishedPattern": "Fin del movimiento. La carga está a {{distance}} del cable tras {{time}} de su tiempo propio, para todo observador."
@@ -143,8 +152,10 @@
         "controlArea": "Los controles ajustan el sistema del observador, la rapidez de deriva, la rapidez, la distancia y el signo de la carga, y cuánto exagera el dibujo el espaciado.",
         "interactionHint": "Ve al sistema de la carga y compara lo neutro que parece el cable con la fuerza sobre la carga. Después aumenta la rapidez de la carga."
       },
-      "currentDetailsPattern": "Los electrones derivan a {{driftSpeed}}, una corriente de {{current}}. La carga de prueba se mueve a {{testSpeed}} en el laboratorio, a {{distance}} del cable. {{frame}} {{note}}.",
+      "currentDetailsPattern": "Los electrones derivan a {{driftSpeed}}, una corriente de {{current}}. La carga de prueba, {{charge}}, se mueve a {{testSpeed}} en el laboratorio, a {{distance}} del cable. {{frame}} {{note}}.",
+      "equationPattern": "La fracción desequilibrada, {{fraction}}, multiplicada por la carga móvil, {{mobile}}, da la carga neta, {{net}}.",
       "controls": {
+        "frameSliderHelp": "Mueve al observador del sistema del laboratorio al sistema donde la carga está en reposo.",
         "driftSpeedHelp": "Rapidez de los electrones en el laboratorio. Determina la corriente.",
         "testSpeedHelp": "Rapidez de la carga de prueba en el laboratorio, en escala logarítmica desde la deriva hasta un haz de electrones.",
         "distanceHelp": "Distancia de la carga de prueba al eje del cable.",

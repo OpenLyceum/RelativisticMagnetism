@@ -39,10 +39,12 @@ import {
   TWO_FRAMES_VIEW as VIEW,
 } from "../../RelativisticMagnetismConstants.js";
 import type { TwoFramesModel } from "../model/TwoFramesModel.js";
+import { eventAt } from "../model/trajectory.js";
 import { DistanceGraphNode } from "./DistanceGraphNode.js";
 import { PredictionPanel } from "./PredictionPanel.js";
 import {
   createObserverSpeedProperty,
+  createOwnSpacingProperty,
   createTwoFramesDescriptionProperty,
   createTwoFramesReadoutPanel,
 } from "./TwoFramesReadouts.js";
@@ -76,13 +78,16 @@ export class TwoFramesScreenView extends ScreenView {
     wireView.x = left;
     wireView.y = bounds.minY + VIEW.TOP;
 
-    const frameSlider = new FrameSliderNode(
-      model.frame,
-      new PatternStringProperty(common.observerSpeedPatternStringProperty, {
+    const frameDescriptionProperty = createTwoFramesDescriptionProperty(model);
+    const frameSlider = new FrameSliderNode(model.frame, {
+      speedTextProperty: new PatternStringProperty(common.observerSpeedPatternStringProperty, {
         speed: createObserverSpeedProperty(model),
       }),
-      createTwoFramesDescriptionProperty(model),
-    );
+      descriptionProperty: frameDescriptionProperty,
+      chargeFrameLabelProperty: strings.chargeFrameStringProperty,
+      accessibleHelpText: a11y.frameSliderHelpStringProperty,
+      enabledProperty: model.canMoveObserverProperty,
+    });
     frameSlider.boundsProperty.link(() => {
       frameSlider.centerX = left + PLAY_AREA_WIDTH / 2;
       frameSlider.top = bounds.minY + VIEW.TOP + VIEW.HEIGHT + VIEW.ROW_LABELS_SPACING + VIEW.SLIDER_TOP_GAP;
@@ -149,7 +154,12 @@ export class TwoFramesScreenView extends ScreenView {
       visibleProperty: DerivedProperty.not(model.predictionOpenProperty),
     });
 
-    const predictionPanel = new PredictionPanel(model, PLAY_AREA_WIDTH);
+    const predictionPanel = new PredictionPanel(model, PLAY_AREA_WIDTH, () => {
+      // Closing hides the button that had focus. Go back to where the prompt was opened, and say
+      // what was hidden.
+      predictButton.focus();
+      predictButton.addAccessibleContextResponse(frameDescriptionProperty.value);
+    });
     predictionPanel.left = left;
     predictionPanel.top = graph.y;
 
@@ -189,7 +199,9 @@ export class TwoFramesScreenView extends ScreenView {
     );
     const ownSpacingCheckbox = createCheckbox(model.showOwnSpacingProperty, strings.showOwnSpacingStringProperty, {
       accessibleHelpText: a11y.showOwnSpacingHelpStringProperty,
-      checkedResponse: responses.ownSpacingShownStringProperty,
+      checkedResponse: new PatternStringProperty(responses.ownSpacingShownPatternStringProperty, {
+        spacing: createOwnSpacingProperty(model),
+      }),
       uncheckedResponse: responses.ownSpacingHiddenStringProperty,
     });
     const controlPanel = createColumnPanel([
@@ -220,9 +232,11 @@ export class TwoFramesScreenView extends ScreenView {
     });
 
     // ── Announce the end of a run ──────────────────────────────────────────────
-    model.timer.isPlayingProperty.lazyLink((isPlaying) => {
-      if (!isPlaying && model.runFractionProperty.value >= 1) {
-        const event = model.currentEventProperty.value;
+    // Listens to the run rather than to the play button, so that stepping to the end counts too.
+    model.runFractionProperty.lazyLink((fraction) => {
+      if (fraction >= 1) {
+        // Neither the distance nor the charge's own time depends on the observer.
+        const event = eventAt(model.trajectoryProperty.value, fraction, 0);
         timeControl.addAccessibleContextResponse(
           StringUtils.fillIn(responses.runFinishedPatternStringProperty.value, {
             distance: StringUtils.fillIn(units.centimetresPatternStringProperty.value, {
@@ -248,6 +262,8 @@ export class TwoFramesScreenView extends ScreenView {
         pdomOrder: [
           predictionPanel,
           frameSlider,
+          wireView,
+          readoutPanel,
           timeControl,
           restartButton,
           predictButton,

@@ -15,6 +15,7 @@ import { createRealWireDescriptionProperty, createSpacingNoteProperty } from "./
 export class RealWireScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: RealWireModel) {
     const a11y = StringManager.getInstance().getRealWireA11yStrings();
+    const common = StringManager.getInstance().getCommonStrings();
     const units = StringManager.getInstance().getUnitStrings();
 
     super({
@@ -33,6 +34,10 @@ export class RealWireScreenSummaryContent extends ScreenSummaryContent {
         distance: new PatternStringProperty(units.millimetresPatternStringProperty, {
           value: new DerivedProperty([model.distanceMmProperty], (distance) => formatFixed(distance, 0)),
         }),
+        charge: new DerivedProperty(
+          [model.chargeSignProperty, common.positronStringProperty, common.electronStringProperty],
+          (sign, positron, electron) => (sign > 0 ? positron : electron),
+        ),
         frame: createRealWireDescriptionProperty(model),
         note: createSpacingNoteProperty(model),
       }),

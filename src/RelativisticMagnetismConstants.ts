@@ -230,6 +230,7 @@ export const TWO_FRAMES_VIEW = {
   ARROW_MAX_LENGTH: 84,
   TRAIL_DOT_RADIUS: 3,
   TRAIL_LINE_WIDTH: 1.5,
+  TRAIL_OUTLINE_WIDTH: 1,
   TRAIL_SAMPLES: 60,
   /** Length of the test charge's velocity arrow at β = 1. */
   VELOCITY_ARROW_AT_C: 80,

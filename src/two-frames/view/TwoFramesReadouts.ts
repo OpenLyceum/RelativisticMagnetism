@@ -7,8 +7,8 @@
 
 import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { StringUtils } from "scenerystack/phetcommon";
-import type { Node } from "scenerystack/scenery";
-import { createColumnPanel, createReadoutRow, createSectionHeader } from "../../common/view/controlHelpers.js";
+import type { Node, TPaint } from "scenerystack/scenery";
+import { createColumnPanel, createDescribedReadoutRow, createSectionHeader } from "../../common/view/controlHelpers.js";
 import { createFrameDescriptionProperty } from "../../common/view/createFrameDescriptionProperty.js";
 import { formatFixed, formatSigned } from "../../common/view/format.js";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -58,87 +58,102 @@ export const createTwoFramesDescriptionProperty = (model: TwoFramesModel): Strin
   );
 };
 
+/** Spacing of either row in its own rest frame, with its unit. */
+export const createOwnSpacingProperty = (model: TwoFramesModel): StringSource =>
+  new PatternStringProperty(StringManager.getInstance().getUnitStrings().centimetresPatternStringProperty, {
+    value: new DerivedProperty([model.ownSpacingProperty], (spacing) => formatFixed(100 * spacing, 2)),
+  });
+
 export const createTwoFramesReadoutPanel = (model: TwoFramesModel): Node => {
   const sm = StringManager.getInstance();
   const common = sm.getCommonStrings();
   const strings = sm.getTwoFramesStrings();
   const units = sm.getUnitStrings();
   const hiddenValueProperty = sm.getPredictionStrings().hiddenValueStringProperty;
+  const spokenHiddenValueProperty = sm.getA11yStrings().common.hiddenValueStringProperty;
 
-  /** @param givesAnswer - shown as "?" while a prediction is pending */
-  const value = (patternProperty: StringSource, format: (state: ReleaseState) => string, givesAnswer: boolean) =>
-    new DerivedProperty(
-      [model.releaseStateProperty, model.answerHiddenProperty, patternProperty, hiddenValueProperty],
-      (state, isHidden, pattern, hidden) =>
-        isHidden && givesAnswer ? hidden : StringUtils.fillIn(pattern, { value: format(state) }),
+  /** A readout whatever the state of the prediction. */
+  const openRow = (
+    labelProperty: StringSource,
+    patternProperty: StringSource,
+    format: (state: ReleaseState) => string,
+    fill?: TPaint,
+  ): Node =>
+    createDescribedReadoutRow(
+      labelProperty,
+      new DerivedProperty([model.releaseStateProperty, patternProperty], (state, pattern) =>
+        StringUtils.fillIn(pattern, { value: format(state) }),
+      ),
+      fill,
     );
+
+  /** A readout that gives the answer away: hidden, on screen and in speech, while a prediction is pending. */
+  const answerRow = (
+    labelProperty: StringSource,
+    patternProperty: StringSource,
+    values: (state: ReleaseState) => Record<string, string>,
+    fill?: TPaint,
+  ): Node => {
+    const value = (hiddenProperty: StringSource): StringSource =>
+      new DerivedProperty(
+        [model.releaseStateProperty, model.answerHiddenProperty, patternProperty, hiddenProperty],
+        (state, isHidden, pattern, hidden) => (isHidden ? hidden : StringUtils.fillIn(pattern, values(state))),
+      );
+    return createDescribedReadoutRow(labelProperty, value(hiddenValueProperty), fill, value(spokenHiddenValueProperty));
+  };
   const density = units.microcoulombsPerMetrePatternStringProperty;
   const force = units.femtonewtonsPatternStringProperty;
   const colors = RelativisticMagnetismColors;
 
-  return createColumnPanel(
+  const panel = createColumnPanel(
     [
-      createSectionHeader(common.readoutsHeadingStringProperty),
-      createReadoutRow(
+      createSectionHeader(strings.readoutsHeadingStringProperty),
+      answerRow(
         strings.positiveDensityStringProperty,
-        value(density, (state) => formatDensity(state.positiveRow.density), true),
+        density,
+        (state) => ({ value: formatDensity(state.positiveRow.density) }),
         colors.positiveChargeColorProperty,
       ),
-      createReadoutRow(
+      answerRow(
         strings.negativeDensityStringProperty,
-        value(density, (state) => formatDensity(state.negativeRow.density), true),
+        density,
+        (state) => ({ value: formatDensity(state.negativeRow.density) }),
         colors.negativeChargeColorProperty,
       ),
-      createReadoutRow(
-        common.netDensityStringProperty,
-        value(density, (state) => formatDensity(state.source.lambdaNet), true),
+      answerRow(common.netDensityStringProperty, density, (state) => ({
+        value: formatDensity(state.source.lambdaNet),
+      })),
+      answerRow(strings.spacingStringProperty, strings.spacingValuePatternStringProperty, (state) => ({
+        positive: formatFixed(100 * state.positiveRow.spacing, 2),
+        negative: formatFixed(100 * state.negativeRow.spacing, 2),
+      })),
+      answerRow(common.electricFieldStringProperty, units.kilovoltsPerMetrePatternStringProperty, (state) => ({
+        value: formatFixed(state.fields.electric / 1e3, 0),
+      })),
+      openRow(common.magneticFieldStringProperty, units.milliteslaPatternStringProperty, (state) =>
+        formatFixed(state.fields.magnetic * 1e3, 2),
       ),
-      createReadoutRow(
-        strings.spacingStringProperty,
-        new DerivedProperty(
-          [
-            model.releaseStateProperty,
-            model.answerHiddenProperty,
-            strings.spacingValuePatternStringProperty,
-            hiddenValueProperty,
-          ],
-          (state, isHidden, pattern, hidden) =>
-            isHidden
-              ? hidden
-              : StringUtils.fillIn(pattern, {
-                  positive: formatFixed(100 * state.positiveRow.spacing, 2),
-                  negative: formatFixed(100 * state.negativeRow.spacing, 2),
-                }),
-        ),
-      ),
-      createReadoutRow(
-        common.electricFieldStringProperty,
-        value(
-          units.kilovoltsPerMetrePatternStringProperty,
-          (state) => formatFixed(state.fields.electric / 1e3, 0),
-          true,
-        ),
-      ),
-      createReadoutRow(
-        common.magneticFieldStringProperty,
-        value(units.milliteslaPatternStringProperty, (state) => formatFixed(state.fields.magnetic * 1e3, 2), false),
-      ),
-      createReadoutRow(
+      answerRow(
         common.electricForceStringProperty,
-        value(force, (state) => formatForce(state.forces.electric), true),
+        force,
+        (state) => ({ value: formatForce(state.forces.electric) }),
         colors.electricForceColorProperty,
       ),
-      createReadoutRow(
+      openRow(
         common.magneticForceStringProperty,
-        value(force, (state) => formatForce(state.forces.magnetic), false),
+        force,
+        (state) => formatForce(state.forces.magnetic),
         colors.magneticForceColorProperty,
       ),
-      createReadoutRow(
+      answerRow(
         common.totalForceStringProperty,
-        value(force, (state) => formatForce(state.forces.total), true),
+        force,
+        (state) => ({ value: formatForce(state.forces.total) }),
         colors.totalForceColorProperty,
       ),
     ],
     CONTROLS.READOUT_SPACING,
   );
+  panel.accessibleHeading = strings.readoutsHeadingStringProperty;
+  return panel;
 };
