@@ -23,7 +23,7 @@ import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
 import { StringManager } from "./i18n/StringManager.js";
 import { RelativisticMagnetismPreferencesModel } from "./preferences/RelativisticMagnetismPreferencesModel.js";
-import { RelativisticMagnetismPreferencesNode } from "./preferences/RelativisticMagnetismPreferencesNode.js";
+import { createSimulationPreferences } from "./preferences/RelativisticMagnetismPreferencesNode.js";
 import RelativisticMagnetismColors from "./RelativisticMagnetismColors.js";
 import { RealWireScreen } from "./real-wire/RealWireScreen.js";
 import { TwoFramesScreen } from "./two-frames/TwoFramesScreen.js";
@@ -57,11 +57,7 @@ onReadyToLaunch(() => {
         supportsInteractiveHighlights: true,
       },
       simulationOptions: {
-        customPreferences: [
-          {
-            createContent: (tandem: Tandem) => new RelativisticMagnetismPreferencesNode(simPreferences, tandem),
-          },
-        ],
+        customPreferences: createSimulationPreferences(simPreferences),
       },
       localizationOptions: {
         // Adds a language picker in Preferences → Language

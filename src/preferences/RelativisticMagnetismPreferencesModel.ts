@@ -12,7 +12,7 @@ import "./relativisticMagnetismQueryParameters.js";
 export class RelativisticMagnetismPreferencesModel {
   // Pattern for a preference (skill: scenerystack-preferences). Every preference is
   // one chain: query parameter → Property here → label in every strings_*.json →
-  // control in RelativisticMagnetismPreferencesNode → reset() below.
+  // entry in createSimulationPreferences → reset() below.
   //
   //   import { BooleanProperty } from "scenerystack/axon";
   //   import relativisticMagnetismQueryParameters from "./relativisticMagnetismQueryParameters.js"; // replaces the bare import
