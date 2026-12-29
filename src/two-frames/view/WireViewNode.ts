@@ -16,6 +16,7 @@ import { Shape } from "scenerystack/kite";
 import { Circle, HBox, Line, Node, Path, Rectangle, Text } from "scenerystack/scenery";
 import { ArrowNode } from "scenerystack/scenery-phet";
 import { ChargeRowNode } from "../../common/view/ChargeRowNode.js";
+import { FieldDirectionNode } from "../../common/view/FieldDirectionNode.js";
 import { ForceArrowsNode } from "../../common/view/ForceArrowsNode.js";
 import { formatFixed, formatScientific } from "../../common/view/format.js";
 import { TestChargeNode } from "../../common/view/TestChargeNode.js";
@@ -24,6 +25,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import RelativisticMagnetismColors from "../../RelativisticMagnetismColors.js";
 import {
   CHARGE_ROW,
+  FIELD_DIRECTION,
   FONTS,
   RUN,
   TEST_CHARGE,
@@ -43,7 +45,7 @@ const toViewX = (x: number): number => RELEASE_X + x * VIEW.PX_PER_M;
 const toViewY = (y: number): number => VIEW.WIRE_Y - y * VIEW.PX_PER_M;
 
 export class WireViewNode extends Node {
-  public constructor(model: TwoFramesModel) {
+  public constructor(model: TwoFramesModel, fieldDirectionVisibleProperty: TReadOnlyProperty<boolean>) {
     super({ isDisposable: false });
     const strings = StringManager.getInstance().getTwoFramesStrings();
     const units = StringManager.getInstance().getUnitStrings();
@@ -287,6 +289,13 @@ export class WireViewNode extends Node {
     });
     ownLabel.visibleProperty = model.showOwnSpacingProperty;
 
+    const fieldDirection = new FieldDirectionNode(
+      new DerivedProperty([model.releaseStateProperty], (state) => state.fields.magnetic),
+      fieldDirectionVisibleProperty,
+    );
+    fieldDirection.left = FIELD_DIRECTION.LEFT;
+    fieldDirection.bottom = VIEW.WIRE_Y - CHARGE_ROW.WIRE_HALF_THICKNESS - FIELD_DIRECTION.WIRE_GAP;
+
     this.children = [
       new Node({
         clipArea: Shape.rectangle(0, -VIEW.CLIP_ABOVE, WIDTH, VIEW.CLIP_ABOVE + VIEW.HEIGHT),
@@ -309,6 +318,7 @@ export class WireViewNode extends Node {
       velocities,
       scaleBar,
       ownLabel,
+      fieldDirection,
     ];
   }
 }

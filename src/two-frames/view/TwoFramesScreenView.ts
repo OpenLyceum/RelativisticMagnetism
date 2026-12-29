@@ -9,7 +9,7 @@
  *   right   setup controls, readouts, Reset All
  */
 
-import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
+import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, VBox } from "scenerystack/scenery";
@@ -56,7 +56,11 @@ export type TwoFramesScreenViewOptions = ScreenViewOptions;
 const PLAY_AREA_WIDTH = (VIEW.X_MAX - VIEW.X_MIN) * VIEW.PX_PER_M;
 
 export class TwoFramesScreenView extends ScreenView {
-  public constructor(model: TwoFramesModel, providedOptions?: TwoFramesScreenViewOptions) {
+  public constructor(
+    model: TwoFramesModel,
+    fieldDirectionVisibleProperty: TReadOnlyProperty<boolean>,
+    providedOptions?: TwoFramesScreenViewOptions,
+  ) {
     const options = optionize<TwoFramesScreenViewOptions, EmptySelfOptions, ScreenViewOptions>()(
       { screenSummaryContent: new TwoFramesScreenSummaryContent(model) },
       providedOptions,
@@ -74,7 +78,7 @@ export class TwoFramesScreenView extends ScreenView {
     const left = bounds.minX + SCREEN_VIEW_MARGIN;
 
     // ── Play area and frame slider ─────────────────────────────────────────────
-    const wireView = new WireViewNode(model);
+    const wireView = new WireViewNode(model, fieldDirectionVisibleProperty);
     wireView.x = left;
     wireView.y = bounds.minY + VIEW.TOP;
 

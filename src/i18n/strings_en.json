@@ -116,7 +116,9 @@
       "velocityPattern": "{{velocity}}, {{direction}}",
       "toTheRight": "to the right",
       "toTheLeft": "to the left",
-      "atRest": "at rest"
+      "atRest": "at rest",
+      "fieldOut": "At the test charge, the magnetic field points out of the screen.",
+      "fieldIn": "At the test charge, the magnetic field points into the screen."
     },
     "twoFrames": {
       "screenSummary": {
@@ -164,6 +166,8 @@
     }
   },
   "preferences": {
-    "title": "Simulation"
+    "title": "Simulation",
+    "fieldDirection": "Mark the direction of the magnetic field",
+    "fieldDirectionDescription": "A circle beside the wire shows the field where the test charge is: a dot means out of the screen, a cross means into the screen."
   }
 }

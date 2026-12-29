@@ -12,15 +12,18 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
+import { RelativisticMagnetismPreferencesModel } from "../../src/preferences/RelativisticMagnetismPreferencesModel.js";
 import RelativisticMagnetismColors from "../../src/RelativisticMagnetismColors.js";
 import { RealWireScreen } from "../../src/real-wire/RealWireScreen.js";
 import { TwoFramesScreen } from "../../src/two-frames/TwoFramesScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
+const simPreferences = new RelativisticMagnetismPreferencesModel();
+
 describeHeadlessSoak({
   screens: () => [
-    new TwoFramesScreen({ name: new StringProperty("Two Frames"), tandem: Tandem.OPT_OUT }),
-    new RealWireScreen({ name: new StringProperty("Real Wire"), tandem: Tandem.OPT_OUT }),
+    new TwoFramesScreen(simPreferences, { name: new StringProperty("Two Frames"), tandem: Tandem.OPT_OUT }),
+    new RealWireScreen(simPreferences, { name: new StringProperty("Real Wire"), tandem: Tandem.OPT_OUT }),
   ],
-  tracked: () => ({ RelativisticMagnetismColors }),
+  tracked: () => ({ RelativisticMagnetismColors, simPreferences }),
 });

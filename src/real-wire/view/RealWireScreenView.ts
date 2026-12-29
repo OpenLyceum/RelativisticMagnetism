@@ -9,7 +9,7 @@
  *   right   setup controls, readouts, Reset All
  */
 
-import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
+import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { StringUtils } from "scenerystack/phetcommon";
 import { Node } from "scenerystack/scenery";
@@ -46,7 +46,11 @@ import { RealWireScreenSummaryContent } from "./RealWireScreenSummaryContent.js"
 export type RealWireScreenViewOptions = ScreenViewOptions;
 
 export class RealWireScreenView extends ScreenView {
-  public constructor(model: RealWireModel, providedOptions?: RealWireScreenViewOptions) {
+  public constructor(
+    model: RealWireModel,
+    fieldDirectionVisibleProperty: TReadOnlyProperty<boolean>,
+    providedOptions?: RealWireScreenViewOptions,
+  ) {
     const options = optionize<RealWireScreenViewOptions, EmptySelfOptions, ScreenViewOptions>()(
       { screenSummaryContent: new RealWireScreenSummaryContent(model) },
       providedOptions,
@@ -64,7 +68,12 @@ export class RealWireScreenView extends ScreenView {
     const playAreaWidth = bounds.width - 3 * SCREEN_VIEW_MARGIN - (CONTROL_WIDTH + 2 * CONTROLS.PANEL_X_MARGIN);
 
     // ── Play area, frame slider, equation ──────────────────────────────────────
-    const wireNode = new CopperWireNode(model, createSpacingNoteProperty(model), playAreaWidth);
+    const wireNode = new CopperWireNode(
+      model,
+      createSpacingNoteProperty(model),
+      fieldDirectionVisibleProperty,
+      playAreaWidth,
+    );
     wireNode.x = left;
     wireNode.y = bounds.minY + VIEW.TOP;
 

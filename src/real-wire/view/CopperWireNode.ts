@@ -13,6 +13,7 @@ import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, Rectangle } from "scenerystack/scenery";
 import { ArrowNode } from "scenerystack/scenery-phet";
 import { ChargeRowNode } from "../../common/view/ChargeRowNode.js";
+import { FieldDirectionNode } from "../../common/view/FieldDirectionNode.js";
 import { ForceArrowsNode } from "../../common/view/ForceArrowsNode.js";
 import { formatScientific } from "../../common/view/format.js";
 import { ReadoutText } from "../../common/view/ReadoutText.js";
@@ -22,6 +23,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import RelativisticMagnetismColors from "../../RelativisticMagnetismColors.js";
 import {
   CHARGE_ROW,
+  FIELD_DIRECTION,
   FONTS,
   REAL_WIRE,
   TEST_CHARGE,
@@ -33,8 +35,14 @@ import type { RealWireModel, WireState } from "../model/RealWireModel.js";
 export class CopperWireNode extends Node {
   /**
    * @param spacingNoteProperty - how the spacing is drawn: to scale, exaggerated, or off scale
+   * @param fieldDirectionVisibleProperty - whether to mark the direction of the magnetic field
    */
-  public constructor(model: RealWireModel, spacingNoteProperty: TReadOnlyProperty<string>, width: number) {
+  public constructor(
+    model: RealWireModel,
+    spacingNoteProperty: TReadOnlyProperty<string>,
+    fieldDirectionVisibleProperty: TReadOnlyProperty<boolean>,
+    width: number,
+  ) {
     super({ isDisposable: false });
     const strings = StringManager.getInstance().getRealWireStrings();
     const units = StringManager.getInstance().getUnitStrings();
@@ -133,10 +141,18 @@ export class CopperWireNode extends Node {
       ],
     });
 
+    const fieldDirection = new FieldDirectionNode(
+      new DerivedProperty([model.wireStateProperty], (state) => state.fields.magnetic),
+      fieldDirectionVisibleProperty,
+    );
+    fieldDirection.left = FIELD_DIRECTION.LEFT;
+    fieldDirection.bottom = VIEW.WIRE_Y - CHARGE_ROW.WIRE_HALF_THICKNESS - FIELD_DIRECTION.WIRE_GAP;
+
     this.children = [
       new Node({ clipArea: Shape.rectangle(0, 0, width, VIEW.HEIGHT), children: [wire, ions, electrons, testCharge] }),
       note,
       velocities,
+      fieldDirection,
     ];
     velocities.boundsProperty.link(() => {
       velocities.centerX = centerX;

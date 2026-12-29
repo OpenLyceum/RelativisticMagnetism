@@ -116,7 +116,9 @@
       "velocityPattern": "{{velocity}}, {{direction}}",
       "toTheRight": "vers la droite",
       "toTheLeft": "vers la gauche",
-      "atRest": "au repos"
+      "atRest": "au repos",
+      "fieldOut": "À l’endroit de la charge d’essai, le champ magnétique sort de l’écran.",
+      "fieldIn": "À l’endroit de la charge d’essai, le champ magnétique entre dans l’écran."
     },
     "twoFrames": {
       "screenSummary": {
@@ -164,6 +166,8 @@
     }
   },
   "preferences": {
-    "title": "Simulation"
+    "title": "Simulation",
+    "fieldDirection": "Indiquer le sens du champ magnétique",
+    "fieldDirectionDescription": "Un cercle à côté du fil montre le champ là où se trouve la charge d’essai : un point signifie qu’il sort de l’écran, une croix qu’il y entre."
   }
 }

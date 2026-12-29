@@ -23,6 +23,7 @@ One frame slider moves the observer from the lab to the test charge's rest frame
 | `src/common/model/frameTransform.ts` | Pure physics shared by both screens |
 | `src/common/model/FrameModel.ts` | The observer: slider fraction and speed |
 | `src/common/view/FrameSliderNode.ts` | The frame slider |
+| `src/common/view/FieldDirectionNode.ts` | Direction of B beside the wire, shown by the `fieldDirection` preference / query parameter |
 | `src/two-frames/model/trajectory.ts` | Exact motion of the released charge |
 | `src/two-frames/model/TwoFramesModel.ts` | Simulation state and logic |
 | `src/two-frames/view/TwoFramesScreenView.ts` | Visual nodes, layout, a11y wiring |

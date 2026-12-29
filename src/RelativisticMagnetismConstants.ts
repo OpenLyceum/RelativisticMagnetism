@@ -205,6 +205,17 @@ export const CONTROLS = {
   PANEL_GAP: 8,
 } as const;
 
+/** The mark for the direction of the magnetic field, at the left end of the wire (px). */
+export const FIELD_DIRECTION = {
+  RADIUS: 10,
+  DOT_RADIUS: 3,
+  LINE_WIDTH: 1.5,
+  LABEL_SPACING: 5,
+  LEFT: 2,
+  /** Gap between the mark and the wire. */
+  WIRE_GAP: 12,
+} as const;
+
 export const TWO_FRAMES_VIEW = {
   /** Scale of the play area: 60 px per cm. */
   PX_PER_M: 6000,
@@ -307,3 +318,15 @@ RelativisticMagnetismNamespace.register("RelativisticMagnetismConstants", {
   RUN,
   REAL_WIRE,
 });
+
+/** Settings for preferences/RelativisticMagnetismPreferencesNode.ts (px). */
+export const RELATIVISTIC_MAGNETISM_PREFERENCES_NODE_SETTINGS = {
+  /** Control label font size (px). */
+  LABEL_FONT_SIZE: 14,
+  /** Font size (px) and line width (px) of the sentence that explains the control. */
+  DESCRIPTION_FONT_SIZE: 12,
+  DESCRIPTION_LINE_WRAP: 440,
+  HEADER_FONT_SIZE: 18,
+  /** VBox spacing between preference rows. */
+  SPACING: 12,
+};

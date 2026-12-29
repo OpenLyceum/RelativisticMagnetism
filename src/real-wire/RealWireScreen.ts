@@ -14,6 +14,7 @@ import type { ScreenOptions } from "scenerystack/sim";
 import { Screen } from "scenerystack/sim";
 import type { Tandem } from "scenerystack/tandem";
 import { createRealWireIcon } from "../common/RelativisticMagnetismScreenIcons.js";
+import type { RelativisticMagnetismPreferencesModel } from "../preferences/RelativisticMagnetismPreferencesModel.js";
 import RelativisticMagnetismColors from "../RelativisticMagnetismColors.js";
 import { RealWireModel } from "./model/RealWireModel.js";
 import { RealWireKeyboardHelpContent } from "./view/RealWireKeyboardHelpContent.js";
@@ -23,13 +24,13 @@ import { RealWireScreenView } from "./view/RealWireScreenView.js";
 type RealWireScreenOptions = ScreenOptions & { tandem: Tandem };
 
 export class RealWireScreen extends Screen<RealWireModel, RealWireScreenView> {
-  public constructor(options: RealWireScreenOptions) {
+  public constructor(preferences: RelativisticMagnetismPreferencesModel, options: RealWireScreenOptions) {
     super(
       // Model factory — called once when the screen is first shown
       () => new RealWireModel(),
       // View factory — receives the model instance
       (model) =>
-        new RealWireScreenView(model, {
+        new RealWireScreenView(model, preferences.fieldDirectionVisibleProperty, {
           tandem: options.tandem.createTandem("view"),
         }),
       optionize<RealWireScreenOptions, EmptySelfOptions, ScreenOptions>()(

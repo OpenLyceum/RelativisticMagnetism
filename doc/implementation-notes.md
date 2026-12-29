@@ -48,6 +48,10 @@ components but no state.
   true only in the charge's frame.
 - **The graph's axes follow the setup, not the observer.** Both clocks share one time axis, so the
   curve visibly stays put on the charge's clock and changes on the observer's.
+- **The direction of B is a preference, off by default.** `fieldDirection` (Preferences → Simulation, or
+  `?fieldDirection=true`) marks it at the left end of the wire on both screens, and in the spoken text.
+  The play area has no control for it, and working it out is a useful exercise. The mark follows the
+  sign of the model's field. It applies at once and Reset All leaves it alone.
 
 ## Formatting
 

@@ -23,7 +23,7 @@ import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
 import { StringManager } from "./i18n/StringManager.js";
 import { RelativisticMagnetismPreferencesModel } from "./preferences/RelativisticMagnetismPreferencesModel.js";
-import { createSimulationPreferences } from "./preferences/RelativisticMagnetismPreferencesNode.js";
+import { RelativisticMagnetismPreferencesNode } from "./preferences/RelativisticMagnetismPreferencesNode.js";
 import RelativisticMagnetismColors from "./RelativisticMagnetismColors.js";
 import { RealWireScreen } from "./real-wire/RealWireScreen.js";
 import { TwoFramesScreen } from "./two-frames/TwoFramesScreen.js";
@@ -35,12 +35,12 @@ onReadyToLaunch(() => {
   const simPreferences = new RelativisticMagnetismPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new TwoFramesScreen({
+    new TwoFramesScreen(simPreferences, {
       name: stringManager.getScreenNames().twoFramesStringProperty,
       tandem: Tandem.ROOT.createTandem("twoFramesScreen"),
       backgroundColorProperty: RelativisticMagnetismColors.backgroundColorProperty,
     }),
-    new RealWireScreen({
+    new RealWireScreen(simPreferences, {
       name: stringManager.getScreenNames().realWireStringProperty,
       tandem: Tandem.ROOT.createTandem("realWireScreen"),
       backgroundColorProperty: RelativisticMagnetismColors.backgroundColorProperty,
@@ -57,7 +57,9 @@ onReadyToLaunch(() => {
         supportsInteractiveHighlights: true,
       },
       simulationOptions: {
-        customPreferences: createSimulationPreferences(simPreferences),
+        customPreferences: [
+          { createContent: (tandem: Tandem) => new RelativisticMagnetismPreferencesNode(simPreferences, tandem) },
+        ],
       },
       localizationOptions: {
         // Adds a language picker in Preferences → Language

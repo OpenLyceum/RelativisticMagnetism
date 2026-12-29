@@ -116,7 +116,9 @@
       "velocityPattern": "{{velocity}}, {{direction}}",
       "toTheRight": "hacia la derecha",
       "toTheLeft": "hacia la izquierda",
-      "atRest": "en reposo"
+      "atRest": "en reposo",
+      "fieldOut": "En la carga de prueba, el campo magnético sale de la pantalla.",
+      "fieldIn": "En la carga de prueba, el campo magnético entra en la pantalla."
     },
     "twoFrames": {
       "screenSummary": {
@@ -164,6 +166,8 @@
     }
   },
   "preferences": {
-    "title": "Simulación"
+    "title": "Simulación",
+    "fieldDirection": "Indicar la dirección del campo magnético",
+    "fieldDirectionDescription": "Un círculo junto al cable muestra el campo donde está la carga de prueba: un punto significa que sale de la pantalla y una cruz, que entra en ella."
   }
 }
